@@ -16,6 +16,8 @@ from mypy import api
         "workflows_contracts_invalid.py",
         "workflow_executor_contracts.py",
         "workflow_executor_contracts_invalid.py",
+        "agent_tool_adapter_contracts.py",
+        "agent_tool_adapter_contracts_invalid.py",
     ],
 )
 def test_public_contracts_with_mypy(filename: str, tmp_path: Path) -> None:

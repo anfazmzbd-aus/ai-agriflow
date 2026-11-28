@@ -477,3 +477,67 @@ Runtimes, and standalone executor/agent execution bypass this guard. Public core
 service/manager identity constraints remain in force. This method performs no
 registry lookup, service resolution, registration, background scheduling,
 automatic retry/timeout, rollback, or workflow telemetry.
+
+### Agent and Tool workflow adapters (Task 3.5)
+
+Import `agent_node` and `tool_node` from `agentos.adapters`.
+LangGraphAdapter remains available with unchanged behavior. No new Agent or Tool
+protocol is introduced.
+
+Both factories require a synchronous `input_mapper` receiving
+WorkflowNodeContext[W], and return an existing WorkflowNodeHandler.
+The operation is supplied as a bound callable: `agent.run` or `tool.invoke`.
+It is called positionally; differences between the legacy Agent's context
+parameter and BaseAgent's agent_input parameter require no API change.
+
+| Factory | Operation | Default handler output |
+| --- | --- | --- |
+| agent_node | Callable[[A], Awaitable[R]] | ExecutionResult[R] |
+| tool_node | ToolCallable | ExecutionResult[object] |
+
+Each also has an overload accepting
+`result_mapper: Callable[[R], ExecutionResult[O]]` (Agent), or
+`Callable[[ToolResult], ExecutionResult[O]]` (Tool), returning
+WorkflowNodeHandler[W, O]. The mapper is synchronous and invoked exactly once
+after a successful operation. The converted value must actually be an
+ExecutionResult; its instance, status, has_value and metadata are retained.
+
+Agent default conversion is success(raw_output), preserving identity, successful
+None, empty strings and zero. AgentResult stays a complete payload; its metadata
+remains inside that borrowed payload, rather than being implicitly flattened.
+Raw ExecutionResult outputs also remain nested successful data. To interpret an
+underlying status, supply an explicit result mapper returning that same outcome.
+
+Tool input conversion requires an actual Mapping with string keys. It makes a
+shallow read-only snapshot without coercing keys or changing the caller's
+mapping. Nested values remain shared. Invocation must return ToolResult before
+value/metadata access. Metadata must also be a Mapping with string keys, even
+when custom conversion is selected. Default conversion retains value identity
+and constructs success(value, metadata=metadata), with a defensive outer copy.
+Custom conversion receives the original ToolResult after validation and owns
+the returned metadata policy. There is no schema or nested-value validation.
+
+Factories validate callback callability without invoking callbacks or rendering
+their values. Adapter-generated errors use fixed AgentError or ToolError
+messages. All callback and mapping-operation exceptions propagate unchanged,
+including ordinary exceptions, domain errors, TimeoutError, cancellation and
+process controls. Adapters fabricate no exception statuses. Within the executor,
+the existing safe synthetic outcomes, chaining and cancellation rules apply.
+Returned CANCELLED remains distinct from actual task cancellation.
+
+Use dependency_result(NodeId) and explicit status/has_value checks and type
+narrowing to map direct prerequisite outputs. Heterogeneous lookup yields object;
+a node ID does not prove its payload type. Missing/invisible prerequisites retain
+the context's safe WorkflowError. Runtime performs no dependency injection.
+
+Adapters never initialize/start/stop agents and own no lifecycle, result store,
+retry loop, timeout, lock, task or scheduler. Shared components may be invoked
+concurrently through independent executors. Register lifecycle-aware agents
+before Runtime initialization; settle workflow execution before managed stop.
+Direct/shared-manager and standalone execution bypass limitations remain.
+
+Handler representations omit captured payloads and component identities; no
+automatic payload logging occurs. Generic output annotations cannot validate
+arbitrary untyped component payloads at runtime: supply explicit validation in
+a result mapper where needed. Raw values, component-owned diagnostics, nested
+metadata and full exception chains can still disclose sensitive data.

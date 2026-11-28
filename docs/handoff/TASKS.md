@@ -18,7 +18,8 @@
 | 3.1 | Workflow graph model and validation | Merged via PR #10 | Main merge 4dd8bba682a4a6967d87b88ac62de9e73315b7ca; post-merge CI 44008844894 verify passed. |
 | 3.2 | Workflow execution context and node contract | Merged via PR #11 | Merge 369d4e81585a7e235da0fbda40a20b50011c049f; post-merge CI 44118220979 passed. |
 | 3.3 | Sequential asynchronous DAG executor | Complete — PR #12 merged; post-merge CI passed | Main merge f05ee29b7b7496b19f0565e894fb7d04ab8c227d; CI 45447782233 succeeded. Earlier local candidate evidence remains historical. |
-| 3.4 | Runtime-managed workflow execution | Implemented and locally verified — unstaged review | Windows Python 3.14.0: 232 focused / 371 full tests; 98.21% coverage. Quality, typing, docs and packaging passed. Explicit staging approval required. |
+| 3.4 | Runtime-managed workflow execution | Complete — PR #13 merged; post-merge CI passed | Main merge b6b4c7c08aa2dcd52420df515c460ee956b656c0; CI 45641990095 verify succeeded. |
+| 3.5 | Framework adapters for agents and tools | Implemented and locally verified — unstaged review | Windows Python 3.14.0: 114 adapter unit / 26 integration / 513 full tests; 98.33% coverage. Quality, typing, docs, offline packaging and installed-wheel acceptance passed. Explicit staging approval required. |
 
 ## Task 2.9 acceptance criteria
 
@@ -78,7 +79,7 @@ positive contracts passed; nine expected negative diagnostics were verified.
 See STATUS.md for commands, actual exits, attempts/repairs, packaging checksums,
 provenance and limits. This does not authorize staging, commit or Task 3.4.
 
-## Task 3.4 current checkpoint — 2026-11-25
+## Task 3.4 historical candidate checkpoint — 2026-11-25
 
 Approved baseline: f05ee29b7b7496b19f0565e894fb7d04ab8c227d. The architecture
 and implementation/local verification are approved. Runtime alone changes in
@@ -95,3 +96,21 @@ source/configured MyPy, positive/ten-error negative static contracts, strict
 MkDocs, managed example, package build and whitespace checks passed.
 Exact commands/exits, attempts/repairs, package provenance and limits are in
 STATUS.md. Nothing is staged or committed; request final staging/diff review.
+
+## Task 3.5 current checkpoint — 2026-11-26
+
+Approved baseline: b6b4c7c08aa2dcd52420df515c460ee956b656c0. Two typed factories
+return existing node handlers. Explicit mapping, identity/status preservation,
+shallow Tool argument snapshots, safe diagnostics and transparent exceptions
+are required. Lifecycle remains caller/ComponentManager-owned.
+See STATUS.md for actual verification outcomes and limitations. Staging, commit,
+push, PR, merge, publication and Task 3.6 require separate approval.
+
+Final local verification: 114 adapter unit, 26 adapter DAG/Runtime integration,
+19 Agent/Tool regression and 234 lifecycle/workflow regression tests passed.
+Full suite: 513 passed at 98.33% coverage; both new modules have 100% statement/
+branch coverage. Strict typing, six-case diagnostic harness, docs, offline build,
+fresh installed-wheel acceptance and deterministic example passed. Eleven expected
+negative adapter diagnostics were asserted. See STATUS.md and external evidence
+for exact commands/exits, history, artifacts, integrity and limitations.
+Stop at unstaged review; no stage/commit/push/PR/merge/Task 3.6 approval is implied.
