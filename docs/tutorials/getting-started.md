@@ -206,3 +206,55 @@ Why must a cancelled task be awaited before its resources are torn down?
 The guarantee covers one Runtime on one event loop. Direct manager calls,
 shared managers and standalone executor/agent execution bypass it. Payload
 immutability remains shallow, cancellation cooperative, and cleanup handler-owned.
+
+## Compose an Agent/Tool workflow
+
+**WHY:** an Agent consumes its own input type, not WorkflowNodeContext, and its
+raw result is not automatically a node outcome.
+**WHAT:** agent_node and tool_node create existing WorkflowNodeHandler callables.
+**HOW:** bind operations explicitly and map only declared prerequisite results.
+
+**IMPLEMENT:** run the deterministic framework example:
+
+```console
+uv run --locked --no-sync python -m examples.agent_tool_workflow
+```
+
+Expected output: `characters: 7`.
+
+The pipeline is EchoAgent -> local FunctionTool -> BaseAgent[int, str] formatter.
+The first input mapper creates AgentContext from the run's string input. The tool
+mapper retrieves the direct AgentResult dependency and narrows it before building
+string-key arguments. The formatter mapper checks has_value and narrows the
+tool's object-valued output to int. Runtime owns formatter startup/shutdown;
+the adapters never call lifecycle methods. This is a framework example with no
+weather, crop, cloud, model or paid API.
+
+**TEST:** adapter unit tests cover callback counts, identity, None/zero/empty
+values, mapping/metadata snapshots, malformed shapes, explicit statuses, safe
+diagnostics and transparent exceptions. Integration tests cover graph shapes,
+direct dependencies, fail-fast, repeated runs, Runtime shutdown/cancellation and
+shared-component concurrency. Exact positive/negative MyPy fixtures protect
+input/output inference without unchecked dependency casts.
+
+**EXPLAIN THE CODE:** default agent output becomes success(raw); ToolResult
+becomes success(value, metadata=metadata). An optional synchronous result mapper
+can return a typed projection or the exact original ExecutionResult. That result
+is never copied or reinterpreted by the adapter. For example, explicitly
+returning RETRY stops the executor; it never causes an automatic retry.
+A raw ExecutionResult returned by a generic Agent remains nested data unless
+the caller explicitly selects status interpretation.
+
+**EXERCISE (optional):** replace the tool's default conversion with a result
+mapper returning PARTIAL(None). Predict which node is retained and whether the
+formatter executes, then compare with actual cancellation of a blocked handler.
+This is a learning exercise, not another required production change.
+
+**INTERVIEW QUESTIONS:** Why accept bound callables rather than add a universal
+component protocol? Why does ToolCallable's Mapping annotation not validate
+runtime data? Why do nested values remain mutable inside a read-only snapshot?
+Why must lifecycle cleanup stay with the caller/ComponentManager?
+
+Treat callbacks and nested values as trusted application code/data. Safe generated
+messages do not sanitize full tracebacks, underlying agent admission diagnostics,
+or payloads that the application explicitly prints.

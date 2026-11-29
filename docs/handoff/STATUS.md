@@ -1339,3 +1339,169 @@ are stored externally to avoid self-referential handoff hashes.
 Current gate: implemented and locally verified, pending final unstaged review.
 Stage authorization is required next; commit authorization remains separate.
 No staging, commit, push, PR, merge, release changes or Task 3.5 work occurred.
+
+## Sprint 3 — Task 3.4 closure and Task 3.5 candidate — 2026-11-26
+
+Task 3.4 is merged through PR #13 at b6b4c7c08aa2dcd52420df515c460ee956b656c0.
+Post-merge CI 45641990095 succeeded on that exact commit; its required verify job
+passed. Prior Task 3.4 candidate/staging restrictions above are historical.
+
+The owner approved Task 3.5 architecture and implementation/local verification
+with mandatory safeguards and an exact 15-file scope. Remote main was checked
+directly at the approved SHA, collisions were absent, and only the missing Git
+commit was fetched. Original edits and all existing worktrees remain protected.
+Worktree: E:\Projects\ai-agriflow-task-3.5.
+Branch: feat/3.5-agent-tool-workflow-adapters.
+
+Scope: two new factories, additive adapter exports, three test modules, two typing
+fixtures, existing typing harness parameter list, a generic deterministic example,
+and API/architecture/tutorial/STATUS/TASKS docs. No other production contracts,
+LangGraph behavior, dependencies, lockfile, AGENTS or Sprint plan change.
+
+Factories accept bound operations and explicit synchronous input mappers. Default
+Agent conversion retains raw payloads, including None/nested ExecutionResult.
+Tool conversion validates Mapping/string keys, shallow snapshots, ToolResult and
+metadata before wrapping its value. Explicit result conversion preserves exact
+ExecutionResult identity and status. Exceptions/cancellation/controls propagate.
+No lifecycle, scheduling, logging, retry, timeout or registration behavior is added.
+
+Local verification completed; actual results and earlier attempts are recorded below.
+Stop at unstaged review. No stage/commit/push/PR/merge/release/Task 3.6 action is
+authorized.
+
+### Task 3.5 verification evidence — Codex executed — 2026-11-26
+
+Environment: Windows CPython 3.14.0, uv 0.9.16, locked development environment.
+UV_CACHE_DIR was process-local at E:\Projects.uv-cache-agentos. No dependency
+constraints, lock records, coverage settings, pytest assertions or quality
+configuration were changed. Python 3.13 is the static target; it was not executed
+locally for this candidate. Task 3.4 CI is baseline evidence, not Task 3.5 CI.
+
+Evidence root: C:\Users\USER\AppData\Local\Temp\agentos-task35-verify-1795632824730.
+run_gate.ps1 contains exact commands, isolated output/cache paths and exit capture.
+gate-exits.jsonl records each gate attempt. Logs, coverage, site, artifacts,
+acceptance script/report and fresh wheel environment are external to source.
+
+| Gate / command (temporary output arguments abbreviated) | Exit | Final result |
+| --- | --- | --- |
+| uv sync --locked --extra dev --python 3.14.0 | 0 | 83 packages installed from locked resolution |
+| uv run --locked --no-sync python --version | 0 | Python 3.14.0 |
+| uv run --locked --no-sync pytest -q --no-cov tests/unit/adapters/test_agent_adapter.py tests/unit/adapters/test_tool_adapter.py | 0 | 114 passed in 0.43s |
+| uv run --locked --no-sync pytest -q --no-cov tests/unit/adapters/test_workflow_adapter_integration.py | 0 | 26 passed in 0.25s |
+| uv run --locked --no-sync pytest -q --no-cov tests/unit/agents tests/unit/tools | 0 | 19 passed in 0.27s |
+| uv run --locked --no-sync pytest -q --no-cov tests/unit/runtime tests/unit/manager tests/unit/base/test_lifecycle.py tests/unit/workflows | 0 | 234 passed in 33.26s |
+| uv run --locked --no-sync pytest -q | 0 | 513 passed in 36.06s; 98.33% repository coverage |
+| uv run --locked --no-sync ruff check . | 0 | Passed |
+| uv run --locked --no-sync ruff format --check . | 0 | 116 files already formatted |
+| uv run --locked --no-sync mypy src | 0 | 44 source files passed |
+| uv run --locked --no-sync mypy | 0 | 47 configured-package source files passed |
+| uv run --locked --no-sync mypy tests/typing/agent_tool_adapter_contracts.py | 0 | Inference, generic/legacy Agent, ToolCallable, conversions, None and bindings passed |
+| uv run --locked --no-sync mypy tests/typing/agent_tool_adapter_contracts_invalid.py | 1, expected | Eleven intended errors; no ignored diagnostics |
+| uv run --locked --no-sync pytest -q --no-cov tests/unit/workflows/test_typing_contracts.py | 0 | Six exact positive/negative fixture cases passed in 35.11s |
+| uv run --locked --no-sync mkdocs build --strict --site-dir <evidence>/site | 0 | Strict docs passed |
+| uv build --offline --out-dir <evidence>/dist | 0 | Fresh sdist then wheel built; Hatchling 1.33.0 |
+| uv run --locked --no-sync python -m examples.agent_tool_workflow | 0 | characters: 7 |
+| git diff --check | 0 | No whitespace errors |
+
+The unchanged 80% gate passed. New agent.py has 26 statements and ten branches;
+tool.py has 49 statements and 18 branches. Both achieved 100% statement and branch
+coverage. There are 140 adapter behavior tests (114 unit + 26 integration), plus
+two added typing-harness cases relative to the 371-test baseline.
+
+The overload implementation passed strict MyPy without casts, public Any, broad
+ignores or changes to core erasure. Only two factories are newly exported;
+LangGraphAdapter implementation/export remains intact. Existing Agent, BaseAgent,
+FunctionTool, ToolResult, Runtime, manager, lifecycle, graph/context/executor,
+ExecutionResult/ExecutionStatus, metadata and lock files were not changed.
+
+#### Attempts, repairs and final-result reconciliation
+
+- Initial behavior runs passed 114 unit / 24 integration tests. Initial lint
+  exited 1 for imports, line lengths, annotation/assertion style and synthetic
+  sentinel variable naming. Imports/formatting/annotations were corrected,
+  compound assertions split without removing conditions, and fake sentinel
+  variables renamed without adding lint suppressions.
+- A test-cleanup text edit left a duplicate else; Ruff formatting exited 1 for
+  syntax. The redundant branch was removed before final passing tests. It was
+  replaced by an observable original-cause-chain regression, not a skipped case.
+- The unsupported whole-agent negative call reports call-overload. The fixture
+  marker was aligned with that actual error. The dedicated harness then caught
+  one marker on the wrong argument line after formatting (1 failed / 5 passed).
+  Only that marker moved; invalid calls and all harness assertions stayed intact.
+  The final dedicated harness exited 0 with six passed cases and eleven intended
+  errors in the new negative fixture.
+- An intermediate full run passed 511 tests. Review then added explicit
+  standalone non-success dependency checks and a snapshot mutation probe.
+  Final results are 26 integration / 513 full tests. No production behavior was
+  changed for these acceptance additions.
+- Offline packaging and installed-wheel acceptance were repeated after the final
+  test additions. The wheel bytes were unchanged; the sdist/checksum below
+  supersedes the earlier test-only candidate artifact.
+- All failed gate attempts remain in exit history. No skip/xfail, coverage
+  reduction, dependency upgrade or weakened assertion was introduced.
+
+#### Installed-wheel and artifact acceptance
+
+uv export --locked --offline --no-dev --no-emit-project --format requirements.txt
+--output-file <evidence>/runtime-requirements.txt exited 0.
+uv venv --python 3.14.0 <evidence>/wheel-env exited 0.
+uv pip install --offline --require-hashes installed 46 exact runtime pins; the
+candidate wheel was installed with --offline --no-deps. Both exited 0.
+uv pip check exited 0: all 47 installed packages compatible.
+
+The acceptance runner used uv run --no-project --no-sync --offline with the fresh
+wheel-env interpreter, Python -I and the external acceptance script. It exited 0.
+Imports came from wheel-env site-packages. All 47 versions matched uv.lock.
+Distribution version is 0.1.0, Python >=3.13; this remains an unpublished local
+candidate. Installed adapter bytes, wheel source bytes and current candidate
+bytes matched. No editable source import or prior Sprint artifact was accepted.
+
+Acceptance covered EchoAgent -> FunctionTool -> generic BaseAgent through Runtime,
+typed direct dependencies, deterministic order, metadata/read-only arguments,
+snapshot reuse, successful None, explicit RETRY/result identity, raw status
+nesting, original causes, actual cancellation/cleanup and Runtime recovery.
+agriflow, agriflow health and agriflow --help each exited 0 with empty stderr.
+No external agriculture, weather, model, cloud or paid API was called.
+
+| Final artifact | Bytes | SHA-256 |
+| --- | --- | --- |
+| agentos_agriflow-0.1.0-py3-none-any.whl | 41,913 | 1d6f77f721b276265f95c4f3fb5a78f5303437f1c8129c2290f560d7127af199 |
+| agentos_agriflow-0.1.0.tar.gz | 210,570 | d5c94035cfc252be09f645c2e901fd69bcc19060fe2a2f5037485ded8aa11771 |
+
+Archive checks passed: 54 wheel members, 130 sdist members; typing marker,
+all 13 packaged candidate paths, metadata and lock bytes matched. Existing
+sdist policy excludes STATUS/TASKS, so this handoff-only evidence update does
+not alter artifact-source correspondence. Cache/environment/site/credential
+patterns were excluded. Build output also includes uv's auxiliary .gitignore.
+
+Nonfatal output: cross-drive hardlink/copy fallback, Git LF/CRLF notices,
+Material for MkDocs' existing advisory banner and pages-outside-nav INFO messages,
+and uv's notice that --no-sync is redundant alongside --no-project. Correct
+interpreter/import paths and installed bytes were independently asserted.
+The third-party advisory content was not evaluated as a project finding.
+
+#### Review, integrity and remaining limits
+
+Reviewed production/tests/typing/example/docs for exact scope, positional calls,
+snapshot shape/ownership, metadata validation before conversion, result identity,
+all six statuses, no implicit flattening, transparent errors/controls/cancellation,
+safe generated diagnostics, no implicit lifecycle/logging/scheduling, and
+backward compatibility. No blocking defect was found.
+
+Generic payload annotations do not validate arbitrary untyped Agent output;
+explicit mappers own narrowing. Raw AgentResult/nested values remain borrowed,
+and complete exception chains or component-owned diagnostics can expose secrets
+when printed. Shared components may run concurrently; cleanup remains caller-
+owned and cancellation cooperative. Direct/shared-manager/standalone execution
+bypasses remain as documented. Python 3.13 runtime and Task 3.5 CI were not run
+here; implementation has not been committed or pushed.
+
+Pre-implementation protection covers all 12 existing worktrees, 1,779 files and
+existing refs, including original user edits, Task 3.1-3.4, historical candidates
+and site output. Final source SHA-256 fingerprints, exact tracked/untracked diff
+statistics, candidate patch and integrity comparisons are recorded externally.
+Final docs/format/lint/whitespace checks are repeated after recording this entry.
+
+Current gate: locally verified candidate, pending final unstaged diff review.
+No files are staged or committed. Staging/final staged-diff review requires
+explicit approval; commit/push/PR/merge/publication/Task 3.6 remain unauthorized.

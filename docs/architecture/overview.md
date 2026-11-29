@@ -167,3 +167,31 @@ it. Independent Runtimes with separate managers/executors remain concurrent.
 There is no workflow registration, registry/service lookup, queue, background
 task, new status hierarchy, or automatic retry/timeout. Task 3.5 Agent/Tool
 adapters and later scheduling features remain separate tasks.
+
+## Agent/Tool adapters (Task 3.5)
+
+Two factories bridge caller-owned operations to the existing node contract:
+
+`WorkflowNodeContext -> input_mapper -> bound operation -> optional result_mapper -> ExecutionResult`.
+
+The wrappers do not receive a Runtime, registry, component manager, node ID or
+global result store. Explicit dependency mapping keeps topology, invocation and
+service/lifecycle ownership separate. Existing WorkflowNodeBinding accepts their
+typed handlers and retains the existing private heterogeneous erasure boundary;
+the adapters need no casts or public Any.
+
+Default Agent conversion wraps its generic raw output; default Tool conversion
+extracts the ToolResult value and shallow-copies metadata. Explicit result mapping
+controls projection or status interpretation and retains original outcome identity.
+Tool mapping/envelope validation protects the boundary without adding schemas.
+
+Stateless factories were selected over immutable wrapper classes and a unified
+executable hierarchy: frozen wrappers would not freeze shared component state,
+and a new hierarchy would duplicate existing contracts. Lifecycle and scheduling
+remain with their current owners. The factories do not normalize exceptions a
+second time; SequentialWorkflowExecutor remains the execution-policy boundary.
+
+Task 3.4's same-Runtime shutdown guard applies when the adapters are executed
+through run_workflow. It does not make shared components thread-safe, serialize
+different executors, or prevent direct manager shutdown. Task 3.6's agricultural
+reference workflow is separate and not implemented here.
