@@ -195,3 +195,41 @@ Task 3.4's same-Runtime shutdown guard applies when the adapters are executed
 through run_workflow. It does not make shared components thread-safe, serialize
 different executors, or prevent direct manager shutdown. Task 3.6's agricultural
 reference workflow is separate and not implemented here.
+
+## AgriFlow reference workflow (Task 3.6)
+
+The application composes a fictional Sri Lankan dry-spell briefing without
+changing AgentOS contracts. Two explicitly injected asynchronous callables
+provide RainfallReading and SoilMoistureReading for one BriefingRequest.
+Frozen slotted application records reject malformed labels and numeric values;
+they do not implement agricultural classification or scientific calibration.
+
+The graph declares rainfall and soil_moisture as independent roots, followed by
+briefing with both as direct prerequisites. Declaration-order tie-breaking gives
+rainfall -> soil_moisture -> briefing. Execution is sequential, not parallel.
+Two FunctionTools use tool_node; a lifecycle-owned BaseAgent uses agent_node.
+The final mapper checks SUCCESS, has_value and both concrete reading types.
+
+build_workflow requires both providers, constructs fresh unstarted objects, and
+registers only the briefing agent with Runtime. Providers have no acquired
+resources or lifecycle. Explicit demo settings disable dotenv loading.
+run_demo initializes/starts Runtime, awaits run_workflow, validates final text,
+and stops through Runtime in finally. ComponentManager retains startup rollback.
+Ordinary cleanup failure cannot replace an existing primary error/cancellation:
+the primary is re-raised unchanged with a fixed cleanup note. A cleanup failure
+after success is propagated. Repeated cancellation or cleanup process controls
+retain existing framework limitations; cleanup is not shielded or guaranteed.
+
+Provider exceptions are not converted by the application tools. The executor
+records safe FAILED/TIMEOUT/CANCELLED outcomes and preserves causes. Global
+fail-fast means a rainfall failure also prevents the independent soil root.
+A soil failure retains the rainfall result and prevents briefing. No retries,
+substitute readings, implicit flattening or exception-payload logging are added.
+The executable prints a fixed failure message and exits nonzero for ordinary
+failure; programmatic callers retain the chain. Nested exception chains remain
+sensitive if callers choose to render them.
+
+The fixture's 5.0 mm over seven days and 18.0% soil value are invented examples.
+Output labels every reading fictional and makes no forecast, risk classification
+or farming recommendation. Existing root/health/help CLI commands are unchanged.
+The application imports AgentOS; AgentOS never imports the application.

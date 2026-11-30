@@ -1505,3 +1505,146 @@ Final docs/format/lint/whitespace checks are repeated after recording this entry
 Current gate: locally verified candidate, pending final unstaged diff review.
 No files are staged or committed. Staging/final staged-diff review requires
 explicit approval; commit/push/PR/merge/publication/Task 3.6 remain unauthorized.
+
+## Task 3.5 closure and Task 3.6 implementation — 2026-11-30
+
+PR #14 merged by standard merge commit 082daa25b567ba8e930998ccb4f6379759050f35.
+Its parents are b6b4c7c08aa2dcd52420df515c460ee956b656c0 and
+f977d4e504b5ad04660c978b99c53c924a7db5c5. Post-merge push CI 46230363882
+verified that exact merge on Python 3.13.18: 513 tests, 98.33% coverage, verify,
+Ruff lint/format, MyPy and wheel/sdist builds passed. These were independently
+read through GitHub; earlier local Windows Python 3.14 results remain historical.
+Previous Task 3.5 unstaged/uncommitted gates no longer describe the merged state.
+
+Task 3.6 implementation/local verification is separately authorized. The original
+checkout and all 13 pre-existing worktrees (1,934 recorded files) are protected.
+The missing baseline was fetched by exact SHA without moving any checkout/ref;
+feat/3.6-agriflow-reference-workflow was created at the approved merge commit
+in E:\Projects\ai-agriflow-task-3.6. Only the 11 approved paths may change.
+
+The reference application uses immutable validated records, two injected fake
+providers, two tool_node roots and one agent_node joining both prerequisites.
+Runtime/ComponentManager own the agent lifecycle; providers are resource-free.
+Cleanup preserves primary errors/cancellation when ordinary shutdown also fails.
+Output explicitly identifies fictional data without classifications or advice.
+No framework API, CLI command, dependencies, lockfile, build config or release
+changes are included. AGENTS, CODEX_START, VERIFICATION and older Sprint-plan
+wording are historical checkpoints; broad reconciliation remains outside scope.
+
+The initial verification-in-progress checkpoint is historical; final evidence follows.
+No staging, commit, push, PR or Task 3.7 work is authorized.
+
+### Task 3.6 local verification — Codex executed — 2026-11-30
+
+Windows CPython 3.13.14, uv 0.9.16; locked development resolution (83 packages).
+The existing Windows Store Python interpreter was used without changing the
+project Python requirement or downloading another interpreter. UV_CACHE_DIR is
+process-local at E:\Projects.uv-cache-agentos. Evidence is external:
+C:\Users\USER\AppData\Local\Temp\agentos-task36-verify-1795960476314.
+run_gate.ps1 records exact commands and gate-exits.jsonl records attempts/exits.
+Tests, coverage/cache data, docs site, build artifacts and wheel-env are external.
+
+| Final command (temporary output/cache arguments abbreviated) | Exit | Result |
+| --- | --- | --- |
+| uv sync --locked --extra dev --python 3.13.14 --no-python-downloads | 0 | 83 locked packages |
+| uv run --locked --no-sync python --version | 0 | Python 3.13.14 |
+| uv run --locked --no-sync pytest tests/unit/agriflow tests/integration/test_agriflow_workflow.py tests/e2e/test_examples.py -q --no-cov | 0 | 107 passed in 0.35s |
+| uv run --locked --no-sync pytest tests/integration/test_agriflow_cli.py -q --no-cov | 0 | 4 passed in 0.85s |
+| uv run --locked --no-sync pytest -q | 0 | 619 passed in 66.54s; 98.38% repository coverage |
+| uv run --locked --no-sync ruff check . | 0 | Passed |
+| uv run --locked --no-sync ruff format --check . | 0 | 122 files formatted |
+| uv run --locked --no-sync mypy src | 0 | 44 source files |
+| uv run --locked --no-sync mypy | 0 | 49 configured-package source files, including application |
+| uv run --locked --no-sync mypy examples/agriflow_dry_spell.py | 0 | Example contract passed |
+| uv run --locked --no-sync mkdocs build --strict --site-dir <evidence>/site | 0 | Passed |
+| uv build --offline --out-dir <evidence>/dist | 0 | Fresh sdist then wheel; Hatchling 1.33.0 |
+| uv run --locked --no-sync python -m examples.agriflow_dry_spell | 0 | Exact approved six-line demo output |
+| uv run --locked --no-sync python -m apps.agriflow.dry_spell | 0 | Application module succeeded |
+| uv run --locked --no-sync agriflow / health / --help | 0 each | Legacy CLI preserved |
+
+The 80% coverage gate is unchanged. providers.py has 42 statements/12 branches
+and 100% coverage. dry_spell.py has 94 statements/20 branches with only its
+module-entry main() call untraced by pytest (98% combined coverage); real module
+execution is separately verified from checkout and the installed wheel.
+No skip/xfail, configuration weakening, dependency or lock change was introduced.
+The suite adds 106 tests to the 513-test Task 3.5 baseline.
+
+#### Attempts and corrections
+
+- Initial focused collection exited 2: the new negative fixture omitted the
+  existing ExecutionResult.timeout error argument. Supplying a synthetic message
+  corrected the fixture without modifying the framework contract.
+- Initial configured MyPy exited 1: math.isfinite received object after a
+  runtime-only type check. Explicit isinstance narrowing retained exact numeric
+  type validation without a cast or suppression; final strict checks passed.
+- Initial lint exited 1 for imports, line lengths, broad raises matching and
+  setattr style. Import/format fixes, specific diagnostic matching and direct
+  frozen-field assignments resolved them without weakening assertions.
+- A Windows default-decoding edit temporarily garbled Unicode test literals.
+  Explicit UTF-8 reads restored them before final verification. Label review also
+  added rejection tests for trailing Unicode and control-character line breaks.
+- An intermediate focused run reported 102 passed/1 failed: startup rollback
+  actually preserves its original ValueError, rather than wrapping it in
+  AgentOSRuntimeError. The regression now asserts original exception identity
+  and exactly one component rollback; final focused count is 107.
+- PowerShell initially misdecoded native cp1252 output; process-local PYTHONUTF8
+  corrected capture. Fresh wheel acceptance initially exited 1 because -I
+  ignores environment encoding. Its subprocess now requests -I -X utf8 and
+  still asserts exact full output; no product assertion was relaxed.
+
+#### Fresh installed-wheel and packaging acceptance
+
+uv export --locked --offline --no-dev --no-emit-project --format requirements.txt
+and uv venv --python 3.13.14 --no-python-downloads <evidence>/wheel-env exited 0.
+The first offline runtime install exited 1 because required Python 3.13
+distributions were missing from cache. A narrowly scoped network-enabled
+uv pip install --require-hashes using the exact exported lock pins populated the
+separate cache and fresh environment (exit 0); the repeated offline audit exited
+0. No project dependency or lock record was added/changed.
+
+Wheel installation with --offline --no-deps and uv pip check both exited 0.
+The isolated acceptance runner (uv run --no-project --no-sync --offline with
+the wheel-env interpreter and Python -I) exited 0. All 47 installed versions
+match uv.lock; application imports resolve under wheel-env site-packages.
+Installed application bytes, wheel source bytes and candidate source match.
+
+Acceptance covers deterministic managed success; injected provider failure;
+cause/request identity; retained failure and skipped soil/briefing; managed stop;
+exact application-module output; and the historical CLI. Root, health and help
+exit 0, unknown-command exits 2 as expected. No live agricultural API was called.
+The wheel contains 56 members and the sdist 136. All nine packaged candidate
+paths, framework/application Python files, py.typed and metadata/lock were checked.
+Existing packaging excludes the two handoff documents. No stale Sprint artifact
+or editable checkout import was accepted.
+
+| Artifact | Bytes | SHA-256 |
+| --- | --- | --- |
+| agentos_agriflow-0.1.0-py3-none-any.whl | 45,689 | 981d127b8eed407cef0ba05aae36a5d241174b2bfb47eeab1d48114c26e5c46a |
+| agentos_agriflow-0.1.0.tar.gz | 217,471 | 9d1a66c822f4a8050d75e46afb87d40e105467d9f9545f46acc0f89ff4f0ecc7 |
+
+#### Scope, review and gate
+
+Reviewed immutable validation, explicit provider injection, two-root join,
+positional adapter calls, result narrowing/identity, no substitute data, global
+fail-fast, original cause retention and safe executable output. Only the agent is
+managed. Startup rollback is delegated; primary errors/cancellation remain
+unchanged if ordinary cleanup also fails, with a fixed note. Successful-run
+cleanup failures remain visible. No blocking defect was found.
+
+Cancellation remains cooperative. Cleanup is not shielded and repeated
+cancellation/process controls can interrupt it. The same-Runtime admission/shutdown
+guard does not protect direct manager calls or shared components across Runtimes.
+Full exception chains and explicitly displayed labels are application-owned data.
+This is a fictional composition example without calibrated measurements,
+thresholds, forecasting or farming advice.
+
+Nonfatal output includes cross-drive copy fallback, old unsupported PyYAML
+registry-file notices, uv's redundant --no-sync/--no-project notice, and the
+existing Material advisory/pages-outside-nav INFO messages. The advisory is not
+treated as a verified project finding. Task 3.6 GitHub CI has not run because
+commit/push are not authorized.
+
+After this evidence entry, docs/format/lint/whitespace and source/protected
+integrity checks are repeated. Candidate hashes and patch are captured externally.
+Current gate: implemented and locally verified, pending unstaged diff review.
+No staging, commit, push, PR, release changes or Task 3.7 work performed.

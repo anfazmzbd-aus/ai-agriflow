@@ -19,7 +19,8 @@
 | 3.2 | Workflow execution context and node contract | Merged via PR #11 | Merge 369d4e81585a7e235da0fbda40a20b50011c049f; post-merge CI 44118220979 passed. |
 | 3.3 | Sequential asynchronous DAG executor | Complete — PR #12 merged; post-merge CI passed | Main merge f05ee29b7b7496b19f0565e894fb7d04ab8c227d; CI 45447782233 succeeded. Earlier local candidate evidence remains historical. |
 | 3.4 | Runtime-managed workflow execution | Complete — PR #13 merged; post-merge CI passed | Main merge b6b4c7c08aa2dcd52420df515c460ee956b656c0; CI 45641990095 verify succeeded. |
-| 3.5 | Framework adapters for agents and tools | Implemented and locally verified — unstaged review | Windows Python 3.14.0: 114 adapter unit / 26 integration / 513 full tests; 98.33% coverage. Quality, typing, docs, offline packaging and installed-wheel acceptance passed. Explicit staging approval required. |
+| 3.5 | Framework adapters for agents and tools | Complete — PR #14 merged; post-merge CI passed | Main merge 082daa25b567ba8e930998ccb4f6379759050f35; CI 46230363882 verify succeeded on Python 3.13.18, 513 tests, 98.33% coverage. |
+| 3.6 | AgriFlow reference workflow | Implemented and locally verified — unstaged review | Windows Python 3.13.14: 107 focused / 619 full tests; 98.38% coverage. CLI, quality, docs, offline packaging and fresh installed-wheel acceptance passed. No staging or commit approval. |
 
 ## Task 2.9 acceptance criteria
 
@@ -97,7 +98,7 @@ MkDocs, managed example, package build and whitespace checks passed.
 Exact commands/exits, attempts/repairs, package provenance and limits are in
 STATUS.md. Nothing is staged or committed; request final staging/diff review.
 
-## Task 3.5 current checkpoint — 2026-11-26
+## Task 3.5 historical candidate checkpoint — 2026-11-26
 
 Approved baseline: b6b4c7c08aa2dcd52420df515c460ee956b656c0. Two typed factories
 return existing node handlers. Explicit mapping, identity/status preservation,
@@ -114,3 +115,18 @@ fresh installed-wheel acceptance and deterministic example passed. Eleven expect
 negative adapter diagnostics were asserted. See STATUS.md and external evidence
 for exact commands/exits, history, artifacts, integrity and limitations.
 Stop at unstaged review; no stage/commit/push/PR/merge/Task 3.6 approval is implied.
+
+## Task 3.6 current checkpoint — 2026-11-30
+
+The owner authorized the reviewed 11-file reference workflow and local verification.
+Two injected deterministic providers feed tool nodes and one managed briefing agent.
+No framework, CLI command, dependency, lockfile or build-configuration change is authorized.
+Task 3.5's earlier unstaged and Python-version statements above are historical;
+its final closure is recorded in the register and STATUS.md. Task 3.7 is not started.
+Stop at unstaged review; staging, commit, push and PR require separate approval.
+
+Final Task 3.6 evidence: 107 focused tests, 4 CLI regressions, 619 full tests at
+98.38% coverage. Ruff, source/configured/example MyPy, strict MkDocs, offline build,
+checkout example and fresh installed-wheel acceptance passed on Python 3.13.14.
+See STATUS.md for exact exits, earlier failed attempts, artifacts and limitations.
+No Task 3.6 CI or next-task authorization is implied.
