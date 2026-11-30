@@ -258,3 +258,59 @@ Why must lifecycle cleanup stay with the caller/ComponentManager?
 Treat callbacks and nested values as trusted application code/data. Safe generated
 messages do not sanitize full tracebacks, underlying agent admission diagnostics,
 or payloads that the application explicitly prints.
+
+## Run the fictional AgriFlow reference workflow
+
+**WHY:** demonstrate an application joining two independently supplied inputs
+using the released graph, adapter and managed Runtime contracts.
+**WHAT:** two fake-data tools feed one deterministic briefing agent.
+**HOW:** inject RainfallProvider and SoilMoistureProvider callables into
+apps.agriflow.dry_spell.build_workflow. Neither provider reads files, time,
+credentials or an external API.
+
+**IMPLEMENT:** from a checkout with locked development dependencies:
+
+```console
+uv run --locked --no-sync python -m examples.agriflow_dry_spell
+```
+
+Expected output:
+
+```text
+AgriFlow DEMO — fictional Sri Lankan dry-spell briefing
+Site: Fictional dry-zone plot, Sri Lanka
+Rainfall (fictional, last 7 days): 5.0 mm
+Soil moisture (fictional): 18.0%
+Summary: Both inputs are synthetic; this briefing demonstrates workflow composition.
+This is a reference demonstration, not a forecast or farming recommendation.
+```
+
+The installed wheel includes the application runner, available with
+python -m apps.agriflow.dry_spell in the installed environment. The checkout's
+examples module is included in the sdist, not packaged into the wheel.
+
+**TEST:** unit tests exercise numeric/label boundaries, frozen records, direct
+dependency narrowing and safe diagnostics. Integration tests assert provider
+request identity/call order, alternate values, retained failures/timeouts,
+repeated runs, cancellation, managed shutdown and primary-error preservation.
+Example tests assert the complete output, and existing CLI regressions remain.
+
+**EXPLAIN THE CODE:** rainfall and soil_moisture have no prerequisites. briefing
+declares both. tool_node shallow-copies the outer arguments and retains the
+provider reading; the agent's mapper narrows both object-valued dependency
+payloads. ComponentManager owns agent lifecycle. run_demo settles execution before
+stop and keeps an original failure/cancellation if ordinary cleanup also fails.
+Only executable main converts ordinary errors to the fixed stderr message
+AgriFlow DEMO briefing unavailable. and exit status 1. No partial briefing is printed.
+
+**EXERCISE (optional):** inject providers returning 0.0 mm and 100.0% and predict
+the displayed text. Then make rainfall raise and explain why soil does not run.
+This exercise is not another production requirement.
+
+**INTERVIEW QUESTIONS:** Why are provider callables injected rather than resolved
+inside Runtime? Why must the join mapper narrow both results? How does a provider
+failure differ from an ordinary non-success ExecutionResult? Why can an ordinary
+cleanup failure be recorded without replacing the original exception?
+
+All locations/readings are fictional. There is no calibrated threshold, forecast,
+model inference, live observation or farming advice. Task 3.7 remains separate.
