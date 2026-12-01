@@ -1,3 +1,17 @@
+# Sprint 3 — Plan history and current checkpoint
+
+## Current checkpoint — 2026-12-01
+
+Tasks 3.1-3.6 were separately approved, implemented and merged. Task 3.6 closed
+through PR #15 at 81895ddd4f9ebd754ad62649d1a728fc1828de14; post-merge CI
+46379349335 passed on that exact merge. Task 3.7 system validation/handoff
+implementation and local verification are separately authorized, pending review.
+The original backlog below remains the architectural sequence and historical
+proposal; its original DRAFT status is not a description of today's merged work.
+No blanket future-task, release, tag or publication authorization is granted.
+
+## Original planning proposal — historical
+
 # Sprint 3 — Initial Planning Proposal
 
 **DRAFT — NOT APPROVED**

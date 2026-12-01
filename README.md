@@ -16,7 +16,7 @@ It is an early-stage release, not production-ready.
 - Hatchling for packaging
 - Pydantic v2 and Pydantic Settings v2
 - structlog for structured logging
-- LangGraph and LangChain Core for workflow orchestration
+- AgentOS contracts for in-process sequential DAG execution; LangGraph isolated behind its adapter
 - pytest, Ruff, and mypy for quality gates
 - MkDocs Material for documentation
 - Docker and GitHub Actions tooling
@@ -48,11 +48,32 @@ main; release tag v0.1.0 targets
 2026.7.22 to 2026.10.23. The 2026-11-11 offline OSV scan reconciled all 82
 third-party locked packages and found no matching advisories in that database snapshot;
 this is not a guarantee against unknown or future advisories. The release is not
-production-ready. Sprint 3 remains proposed and has not started.
+production-ready. This paragraph records the historical Sprint 2 release checkpoint.
+
+## Unreleased Sprint 3 on main
+
+Tasks 3.1-3.6 are merged: validated DAGs, typed contexts, sequential execution,
+managed Runtime admission, Agent/Tool adapters and a fictional AgriFlow reference.
+Task 3.6 merged through PR #15 at 81895ddd4f9ebd754ad62649d1a728fc1828de14;
+post-merge CI 46379349335 passed on that commit. Task 3.7 validation/handoff is a
+local candidate pending review, not a published release or an approved next sprint.
+The distribution version remains 0.1.0; no tag, release or package publication
+is part of this work.
+
+Run the fictional local example with:
+
+```console
+uv run --locked --no-sync python -m examples.agriflow_dry_spell
+```
+
+It uses injected synthetic readings and offers no forecast or farming advice.
+See [verification and package acceptance](docs/handoff/VERIFICATION.md) for commands,
+source provenance, known limits and the current gate.
 
 ## Known Limitations
 
-- Runtime does not drain in-flight BaseAgent executions, and its public manager and
+- Runtime rejects managed shutdown while its own workflow is active; it does not drain
+  standalone in-flight BaseAgent executions. Its public manager and
   service references can be reassigned, breaking core service-binding identity.
 - Direct ComponentManager calls bypass Runtime serialization and telemetry. Cancellation
   can interrupt lifecycle cleanup, and stopping a component from `NEW` skips its stop hook.

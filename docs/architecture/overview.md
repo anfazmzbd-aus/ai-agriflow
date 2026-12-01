@@ -5,9 +5,9 @@ The repository is split into two primary layers:
 1. `src/agentos/` provides reusable framework capabilities.
 2. `apps/agriflow/` composes framework capabilities into the AgriFlow application.
 
-The framework is intentionally modular so future sprints can add runtime orchestration,
-events, tools, agents, memory, model adapters, telemetry, and plugin registration without
-reshaping the repository.
+The framework separates topology, result ownership, execution, adapters and managed
+lifecycle. Sprint 3 adds deterministic sequential DAG composition without coupling
+AgentOS to the AgriFlow application or vendor-specific orchestration.
 
 ## Sprint 2 Components
 
@@ -25,8 +25,8 @@ reshaping the repository.
   agent, plus a generic lifecycle-aware `BaseAgent` for typed async execution.
 - `memory` provides an in-process memory store.
 - `models` defines chat request/response primitives and a deterministic echo model.
-- `workflows` runs ordered asynchronous workflow steps and validates immutable DAG topology.
-- `adapters` defines the LangGraph adapter boundary.
+- `workflows` retains the linear runner and supplies validated DAGs, contexts and a sequential executor.
+- `adapters` supplies Agent/Tool node factories and the separate LangGraph boundary.
 
 Workflow graphs describe prerequisites between graph-local node IDs. Graph validation
 and ordering are synchronous and independent of the runtime and lifecycle manager.
@@ -165,8 +165,8 @@ This is a single-event-loop, same-Runtime guarantee. Direct manager operations,
 manager sharing between Runtimes, and standalone executor/agent execution bypass
 it. Independent Runtimes with separate managers/executors remain concurrent.
 There is no workflow registration, registry/service lookup, queue, background
-task, new status hierarchy, or automatic retry/timeout. Task 3.5 Agent/Tool
-adapters and later scheduling features remain separate tasks.
+task, new status hierarchy, or automatic retry/timeout. Agent/Tool adapters are
+implemented separately; parallel/durable scheduling remains outside Sprint 3.
 
 ## Agent/Tool adapters (Task 3.5)
 
@@ -193,8 +193,8 @@ second time; SequentialWorkflowExecutor remains the execution-policy boundary.
 
 Task 3.4's same-Runtime shutdown guard applies when the adapters are executed
 through run_workflow. It does not make shared components thread-safe, serialize
-different executors, or prevent direct manager shutdown. Task 3.6's agricultural
-reference workflow is separate and not implemented here.
+different executors, or prevent direct manager shutdown. The application-layer
+AgriFlow reference workflow is described below; the adapters contain no domain logic.
 
 ## AgriFlow reference workflow (Task 3.6)
 
@@ -233,3 +233,28 @@ The fixture's 5.0 mm over seven days and 18.0% soil value are invented examples.
 Output labels every reading fictional and makes no forecast, risk classification
 or farming recommendation. Existing root/health/help CLI commands are unchanged.
 The application imports AgentOS; AgentOS never imports the application.
+
+
+## System validation and handoff (Task 3.7)
+
+Existing tests already cover invalid/deep/cyclic graphs, binding preflight,
+all result statuses, direct dependencies, safe diagnostics, Runtime races and
+adapter contracts. Six focused recovery cases extend the real AgriFlow
+composition: four provider error/timeout cases, cancellation in the second
+provider with a completed prefix, and a briefing-agent execution failure.
+Each explicitly reuses the same STARTED Runtime/executor, retains the old
+snapshot, verifies fresh successful results, and stops managed components once.
+This is test coverage, not new retry or restart machinery.
+
+The stdlib verifier in tests/packaging/verify_installed_workflow.py runs outside
+pytest in a fresh wheel environment. It checks installed imports/versions/bytes,
+archive correspondence, exact demo output, injected failure/recovery and CLI
+behavior. It neither imports editable source nor calls external agricultural APIs.
+See handoff/VERIFICATION.md for reproducible commands and supported limits.
+
+One active run per Runtime/executor is not general component serialization or
+thread safety. Direct/shared-manager calls bypass the managed workflow guard.
+Cancellation may interrupt unshielded cleanup; process controls retain ordinary
+Python semantics. Inputs/nested payloads and full cause chains are caller-owned.
+There is no durable storage, automatic retry/timeout, parallel/distributed
+scheduler, production agricultural integration or new release authorization.
