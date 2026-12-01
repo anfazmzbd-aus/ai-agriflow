@@ -4,7 +4,16 @@
 Build AgentOS, a reusable Python DAG-based AI agent runtime, with AgriFlow as its Sri Lankan agriculture/climate-resilience reference application. Keep the framework independent of the application and of LangGraph-specific APIs; use adapters.
 
 ## Current checkpoint
-Sprint 2 Tasks 2.3.2 through 2.12 are complete at their recorded checkpoints. The v0.1.0 Alpha is published as a GitHub pre-release at https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.1.0; tag and main target 073bfb796e473715f1b42f99aa32afe32fdfda1c. Task 2.13 is authorized for documentation-only post-release handoff and preparation of a Sprint 3 draft plan. Sprint 3 is proposed, not started; implementation is not authorized. This remains a reconstructed baseline, not an authoritative import of the user's original repository.
+
+Sprint 3 Tasks 3.1-3.6 are merged. The current main baseline is
+81895ddd4f9ebd754ad62649d1a728fc1828de14 (Task 3.6, PR #15); post-merge CI
+46379349335 verified that exact commit. Task 3.7 system validation and handoff
+implementation, local validation and staged review passed in an isolated worktree.
+Determine the current gate from Git status and explicit owner approvals.
+Separate staging, commit, push, PR, merge and release approval policies remain
+in force. Published v0.1.0 is the Sprint 2 Alpha at tag target
+073bfb796e473715f1b42f99aa32afe32fdfda1c; unreleased Sprint 3 main is not that release.
+This remains a reconstructed baseline, not an authoritative migration.
 
 ## Mandatory gated workflow
 1. Read `docs/handoff/STATUS.md`, `docs/handoff/TASKS.md`, and inspect `git status` and recent commits.

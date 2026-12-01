@@ -1,3 +1,32 @@
+# Current handoff — Sprint 3 Task 3.7 — 2026-12-01
+
+Task 3.6 is closed through PR #15, standard merge
+81895ddd4f9ebd754ad62649d1a728fc1828de14. Its first parent is
+082daa25b567ba8e930998ccb4f6379759050f35 and second parent
+1429c46c4117079e78e72a2f3dc6c5ac0d06d992. Post-merge push CI 46379349335
+passed on the exact merge: Python 3.13.18, 619 tests, 98.38% coverage,
+required verify, Ruff lint/format, source MyPy and wheel/sdist builds.
+This GitHub evidence is distinct from prior local Python 3.13.14 verification.
+The baseline source tree is f661f3a2a406cfedd9ad3940bc50b5b04c173d10.
+
+Task 3.7 implementation, local validation and staged review passed in
+E:\Projects\ai-agriflow-task-3.7, feat/3.7-system-validation-handoff.
+The candidate contains only the two validation modules and nine approved docs.
+Determine the current gate from Git status and explicit owner approvals.
+Subsequent repository and release actions remain subject to their separate
+approval policies; this document does not authorize an operation.
+All 14 pre-existing worktrees and 2,095 recorded files/heads/statuses/refs/sites
+were protected before the exact baseline fetch and isolated worktree creation.
+
+Published v0.1.0 is the Sprint 2 Alpha at tag target
+073bfb796e473715f1b42f99aa32afe32fdfda1c. Unreleased Sprint 3 main is distinct;
+the distribution version remaining 0.1.0 does not publish these changes.
+
+## Historical evidence follows
+
+Older status/gate statements and unsuccessful environment attempts below are
+retained as historical records. They do not override the checkpoint above.
+
 # Handoff status
 
 - Project: AgentOS framework + AgriFlow application
@@ -1648,3 +1677,115 @@ After this evidence entry, docs/format/lint/whitespace and source/protected
 integrity checks are repeated. Candidate hashes and patch are captured externally.
 Current gate: implemented and locally verified, pending unstaged diff review.
 No staging, commit, push, PR, release changes or Task 3.7 work performed.
+
+## Task 3.7 local verification — Codex executed — 2026-12-01
+
+Scope: exactly tests/e2e/test_sprint3_recovery.py,
+tests/packaging/verify_installed_workflow.py and the nine approved documentation
+files. Production source, existing tests/assertions, dependencies, uv.lock,
+coverage, build and CI configuration are unchanged. AGENTS changes only its
+Current checkpoint; its operating/approval policy is preserved.
+
+Windows CPython 3.13.14, uv 0.9.16; 83 locked development packages.
+UV_CACHE_DIR is process-local at E:\Projects.uv-cache-agentos.
+Evidence root: C:\Users\USER\AppData\Local\Temp\agentos-task37-verify-1796102876719.
+run_gate.ps1 holds exact commands and external output/cache paths; gate-exits.jsonl
+retains every gate attempt/exit. Each gate's .log contains its latest run.
+The baseline is 81895ddd4f9ebd754ad62649d1a728fc1828de14, tree
+f661f3a2a406cfedd9ad3940bc50b5b04c173d10. No Task 3.7 GitHub CI has run.
+
+| Command (temporary cache/output arguments abbreviated) | Exit | Actual result |
+| --- | --- | --- |
+| uv sync --locked --extra dev --python 3.13.14 --no-python-downloads | 0 | 83 locked packages |
+| uv run --locked --no-sync python --version | 0 | Python 3.13.14 |
+| uv run --locked --no-sync pytest tests/e2e/test_sprint3_recovery.py tests/integration/test_agriflow_workflow.py tests/integration/test_agriflow_cli.py -q --no-cov | 0 | 30 passed in 0.38s |
+| uv run --locked --no-sync pytest -q | 0 | 625 passed in 27.29s; 98.38% coverage |
+| uv run --locked --no-sync ruff check . | 0 | Passed |
+| uv run --locked --no-sync ruff format --check . | 0 | 124 files formatted |
+| uv run --locked --no-sync mypy src | 0 | 44 source files |
+| uv run --locked --no-sync mypy | 0 | 49 configured-package files |
+| uv run --locked --no-sync mypy examples/agriflow_dry_spell.py | 0 | One example passed |
+| uv run --locked --no-sync mypy tests/e2e/test_sprint3_recovery.py tests/packaging/verify_installed_workflow.py | 0 | Both validation files passed |
+| uv run --locked --no-sync mkdocs build --strict --site-dir <evidence>/site | 0 | Passed |
+| uv build --offline --out-dir <evidence>/dist | 0 | Fresh sdist then wheel; Hatchling 1.33.0 |
+
+Exactly six new pytest cases supplement the 619-test merged baseline. They cover
+four provider error/timeout recoveries, soil cancellation after rainfall completes,
+and a fail-once briefing execution with WorkflowError -> AgentError -> original
+cause. Every case explicitly reruns the same STARTED Runtime/executor, checks old
+snapshot retention and fresh successful results, and verifies one managed shutdown.
+Production wrappers remain in place; the fail-once behavior is test-only.
+No production defect was exposed. No skip/xfail, ignored typing error, weakened
+assertion or lower coverage threshold was introduced. The 80% gate is unchanged;
+98.38% is combined repository coverage, not a claim of complete coverage.
+The new recovery paths exercise existing production lines; remaining baseline
+coverage gaps are not concealed or declared fixed by this task.
+
+### Attempts and corrections
+
+Initial behavior tests passed. Initial Ruff exited 1 for import/formatting issues
+and variable CLI subprocess execution. Imports and formatting were corrected;
+the fixed installed launcher now runs with shell-free asyncio subprocesses,
+explicit timeouts and child settlement, without disabling a lint rule.
+Initial strict validation-file MyPy exited 1 because its property narrowing did
+not model asynchronous lifecycle mutation. The final stopped-state and agent-state
+assertions were moved into a typed helper, preserving the checks without casts,
+ignores or a production change. A later lint pass found one remaining long
+site-packages-path line; using sysconfig.get_path("purelib") resolved it.
+All affected final gates passed. Earlier failures remain in exit history.
+
+### Fresh installed package and archive evidence
+
+uv export --locked --offline --no-dev --no-emit-project --format requirements.txt,
+uv venv --python 3.13.14 --no-python-downloads, and uv pip install --offline
+--require-hashes using that export all exited 0. The fresh external environment
+contains 46 exact runtime pins plus the new wheel. Wheel install --offline
+--no-deps and uv pip check exited 0; all 47 installed versions match uv.lock.
+No package download or agricultural/model/cloud API was required by acceptance.
+
+The checked-in stdlib verifier was executed with the external wheel interpreter,
+Python -I -X utf8, explicit source/artifact paths and an external JSON report.
+It exited 0. AgentOS/adapters/application imports resolve from the fresh
+site-packages; installed bytes match the wheel and all 50 wheel Python modules
+match source. The wheel has 56 members and sdist 138. Every sdist source member
+matches the candidate, including README/API/architecture and the two validation
+files. AGENTS plus five handoff docs remain excluded by existing packaging policy.
+README changes are reflected in newly built distribution metadata; production
+Python modules remain unchanged.
+
+Acceptance verified exact fictional demo text, provider/request/cause identity,
+retained rainfall success and soil failure, absent briefing after failure,
+explicit same-composition recovery, unchanged old outcomes and managed shutdown.
+The actual installed CLI launcher exits 0 for root/health/help and 2 for the
+expected invalid command. The application module subprocess uses -I -X utf8
+and asserts exact stdout with empty stderr. No editable source import or stale
+artifact was accepted.
+
+### Review, preservation and actual gate
+
+Source fingerprints and complete candidate patch are recorded externally.
+After the final handoff update, strict docs, formatting, lint, whitespace,
+archive/candidate correspondence and protected-worktree integrity are rechecked.
+All artifacts, site, wheel-env, caches and verification outputs are external;
+only the expected ignored .venv is created within the isolated checkout.
+No existing worktree/site/local edit is part of the Task 3.7 diff.
+
+Supported limits are documented in VERIFICATION/API/architecture: cooperative
+cancellation and unshielded cleanup, same-Runtime/single-event-loop admission,
+shallow nested payload ownership, direct/shared-manager bypasses, sensitive full
+cause chains and fictional uncalibrated demo data. No retry/timeout scheduler,
+parallel/durable orchestration, release preparation or publication is implied.
+Nonfatal output includes cross-drive copy fallback, Git line-ending notices,
+uv's redundant no-sync/no-project notice and the existing MkDocs Material advisory
+and pages-outside-nav INFO messages. That advisory is not treated as a new verified
+project finding.
+
+Historical checkpoint recorded at local verification (2026-12-01, before staged review):
+Current gate: implemented and locally verified, pending unstaged review.
+Task 3.7 is not merged, committed or administratively closed. No staging, commit,
+push, PR, tag/release change or next-task work was performed.
+
+| Final artifact | Bytes | SHA-256 |
+| --- | --- | --- |
+| agentos_agriflow-0.1.0-py3-none-any.whl | 46,205 | deabf03ec12ced829ed4b13dd3db6b26ed1aa873c66f84fcd248f8d0261e2ad8 |
+| agentos_agriflow-0.1.0.tar.gz | 224,821 | 509170571e5d69ce9a43d61ec42b45647a70ff72d28a258decba44a429bf53b4 |

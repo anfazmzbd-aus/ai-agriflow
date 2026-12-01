@@ -57,8 +57,8 @@ success and that transition being recorded.
 The states are `NEW`, `INITIALIZED`, `STARTED`, `STOPPED`, and `FAILED`. Stopped is
 terminal: components cannot restart. Lifecycle hooks return `None`; operation
 outcomes continue to use `ExecutionResult[T]` where appropriate. This contract does
-not discover components or coordinate startup order; those concerns belong to a
-future component manager/runtime integration.
+not discover components or coordinate startup order. ComponentManager coordinates
+registered component dependencies; Runtime owns managed lifecycle admission.
 
 ### Base agents
 
@@ -351,7 +351,8 @@ particular, it does not use `is_terminal` to decide execution readiness.
 Handlers must explicitly return an `ExecutionResult`. A raised exception stays an
 exception: these contracts add no invocation wrapper, normalization, retry, or
 cancellation interception. Actual cancellation and process-control exceptions
-propagate. Scheduling and failure policy belong to separately authorized Task 3.3.
+propagate. The implemented SequentialWorkflowExecutor supplies scheduling and
+failure policy without changing these context contracts.
 
 Default representations of the new context and owner omit IDs, inputs, outcomes,
 and metadata. Helpers use fixed diagnostic messages. Payloads, caller-supplied
@@ -425,7 +426,8 @@ multi-event-loop writer API. Handlers and mutable payloads may still be shared.
 
 Handlers own cleanup using their own finally/context managers. The executor adds
 no rollback, lifecycle hooks, shielding, cancellation suppression, retries,
-timeouts, workers, or Runtime integration. Cancellation is cooperative; blocking
+timeouts or workers. Runtime.run_workflow provides the separate managed admission
+boundary described below. Cancellation is cooperative; blocking
 handler code cannot be preempted. A second cancellation may interrupt handler
 cleanup according to normal asyncio behavior.
 
@@ -541,3 +543,26 @@ automatic payload logging occurs. Generic output annotations cannot validate
 arbitrary untyped component payloads at runtime: supply explicit validation in
 a result mapper where needed. Raw values, component-owned diagnostics, nested
 metadata and full exception chains can still disclose sensitive data.
+
+
+### Application composition and system validation
+
+AgriFlow's fictional reference is application code under apps.agriflow, not an
+AgentOS export. It composes two tool_node roots and one agent_node joining both
+direct prerequisites through Runtime.run_workflow. Domain readings/providers do
+not enter framework APIs. See the reference tutorial for the runnable command.
+
+An explicit second run after error/timeout/cancellation is caller-driven recovery,
+not an automatic retry or a component restart. Every admitted run starts with a
+fresh result owner; prior snapshots and original outcome identities remain valid.
+A started BaseAgent can execute again after an execution failure; stopped
+components remain terminal. BaseAgent's unexpected ordinary failure creates
+AgentError from the original exception; the executor then creates WorkflowError
+from AgentError. Tool-provider exceptions retain their direct executor cause.
+
+The supported guarantees remain same-Runtime/single-event-loop admission,
+cooperative cancellation and shallow payload immutability. No persistence,
+parallel scheduler, automatic retry/timeout, cleanup shielding or security
+sandbox is implied. Full exception chains remain sensitive. The application
+runner's fixed cleanup note preserves a primary failure when ordinary shutdown
+also fails; that is application policy, not a new universal Runtime guarantee.

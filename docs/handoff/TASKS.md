@@ -20,7 +20,8 @@
 | 3.3 | Sequential asynchronous DAG executor | Complete — PR #12 merged; post-merge CI passed | Main merge f05ee29b7b7496b19f0565e894fb7d04ab8c227d; CI 45447782233 succeeded. Earlier local candidate evidence remains historical. |
 | 3.4 | Runtime-managed workflow execution | Complete — PR #13 merged; post-merge CI passed | Main merge b6b4c7c08aa2dcd52420df515c460ee956b656c0; CI 45641990095 verify succeeded. |
 | 3.5 | Framework adapters for agents and tools | Complete — PR #14 merged; post-merge CI passed | Main merge 082daa25b567ba8e930998ccb4f6379759050f35; CI 46230363882 verify succeeded on Python 3.13.18, 513 tests, 98.33% coverage. |
-| 3.6 | AgriFlow reference workflow | Implemented and locally verified — unstaged review | Windows Python 3.13.14: 107 focused / 619 full tests; 98.38% coverage. CLI, quality, docs, offline packaging and fresh installed-wheel acceptance passed. No staging or commit approval. |
+| 3.6 | AgriFlow reference workflow | Closed — PR #15 merged; post-merge CI passed | Main 81895ddd4f9ebd754ad62649d1a728fc1828de14; verify 46379349335 passed on Python 3.13.18, 619 tests and 98.38% coverage. |
+| 3.7 | System validation and handoff | Implementation, local validation and staged review passed | Windows Python 3.13.14: 30 focused / 625 full tests; 98.38% coverage; strict quality/docs/offline build/fresh installed-wheel acceptance passed. Determine the current gate from Git status and explicit owner approvals. |
 
 ## Task 2.9 acceptance criteria
 
@@ -116,7 +117,7 @@ negative adapter diagnostics were asserted. See STATUS.md and external evidence
 for exact commands/exits, history, artifacts, integrity and limitations.
 Stop at unstaged review; no stage/commit/push/PR/merge/Task 3.6 approval is implied.
 
-## Task 3.6 current checkpoint — 2026-11-30
+## Task 3.6 historical candidate checkpoint — 2026-11-30
 
 The owner authorized the reviewed 11-file reference workflow and local verification.
 Two injected deterministic providers feed tool nodes and one managed briefing agent.
@@ -130,3 +131,22 @@ Final Task 3.6 evidence: 107 focused tests, 4 CLI regressions, 619 full tests at
 checkout example and fresh installed-wheel acceptance passed on Python 3.13.14.
 See STATUS.md for exact exits, earlier failed attempts, artifacts and limitations.
 No Task 3.6 CI or next-task authorization is implied.
+
+
+## Task 3.7 current checkpoint — 2026-12-01
+
+The owner approved six real-composition recovery cases and a reproducible
+installed-wheel verifier, plus checkpoint/API/architecture/handoff corrections.
+Existing framework and application source, dependencies, lock, build and CI
+configuration stay outside scope. Actual verification evidence belongs in STATUS
+and VERIFICATION; Task 3.6 results are prior evidence, not inferred Task 3.7 passes.
+Implementation, local validation and staged review passed. Determine the current
+gate from Git status and explicit owner approvals. Subsequent repository and
+release actions require their separate explicit approvals. No next sprint/task
+authorization is implied by these results.
+
+Task 3.7 final local verification: six new recovery cases; 625 full tests, 98.38%
+coverage with the unchanged 80% gate. Source/configured/example/validation MyPy,
+Ruff, strict docs, offline packages and fresh installed-wheel acceptance passed.
+See STATUS.md for actual commands/exits, prior failures and artifact provenance.
+No Task 3.7 CI or release/next-task authorization is implied.
