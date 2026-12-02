@@ -5,14 +5,19 @@ Build AgentOS, a reusable Python DAG-based AI agent runtime, with AgriFlow as it
 
 ## Current checkpoint
 
-Sprint 3 Tasks 3.1-3.6 are merged. The current main baseline is
-81895ddd4f9ebd754ad62649d1a728fc1828de14 (Task 3.6, PR #15); post-merge CI
-46379349335 verified that exact commit. Task 3.7 system validation and handoff
-implementation, local validation and staged review passed in an isolated worktree.
-Determine the current gate from Git status and explicit owner approvals.
-Separate staging, commit, push, PR, merge and release approval policies remain
-in force. Published v0.1.0 is the Sprint 2 Alpha at tag target
-073bfb796e473715f1b42f99aa32afe32fdfda1c; unreleased Sprint 3 main is not that release.
+Sprint 3 Tasks 3.1-3.7 are closed. Task 3.7 merged through PR #16 at
+117c47eabeb9bd005ba3524906342654587d4c88. Post-merge CI 46685343554 passed
+on that exact baseline: Python 3.13.18, 625 tests, 98.38% coverage, lint,
+formatting, source typing and package builds. These are baseline results,
+not fresh release-candidate results.
+
+Version 0.2.0 is a locally verified Sprint 3 Alpha release candidate, not a
+published release. The candidate passed staged review. Published v0.1.0 remains
+the Sprint 2 Alpha. Consult Git status and explicit owner approvals for the
+current gate. Commit, push, PR, merge, annotated tag creation, tag push and
+publication each require separate explicit approval. No frontend version or
+dependency upgrade is included.
+
 This remains a reconstructed baseline, not an authoritative migration.
 
 ## Mandatory gated workflow

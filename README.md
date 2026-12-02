@@ -50,15 +50,19 @@ third-party locked packages and found no matching advisories in that database sn
 this is not a guarantee against unknown or future advisories. The release is not
 production-ready. This paragraph records the historical Sprint 2 release checkpoint.
 
-## Unreleased Sprint 3 on main
+## Sprint 3 Alpha release candidate
 
-Tasks 3.1-3.6 are merged: validated DAGs, typed contexts, sequential execution,
-managed Runtime admission, Agent/Tool adapters and a fictional AgriFlow reference.
-Task 3.6 merged through PR #15 at 81895ddd4f9ebd754ad62649d1a728fc1828de14;
-post-merge CI 46379349335 passed on that commit. Task 3.7 validation/handoff is a
-local candidate pending review, not a published release or an approved next sprint.
-The distribution version remains 0.1.0; no tag, release or package publication
-is part of this work.
+Sprint 3 Tasks 3.1-3.7 are closed. Task 3.7 merged through PR #16 at
+117c47eabeb9bd005ba3524906342654587d4c88. Post-merge CI 46685343554 passed
+on that exact baseline: Python 3.13.18, 625 tests, 98.38% coverage, lint,
+formatting, source typing and package builds. These are baseline results,
+not fresh release-candidate results.
+
+Version 0.2.0 is a locally verified Sprint 3 Alpha release candidate.
+It is not published or production-ready. Published v0.1.0 remains the Sprint 2
+Alpha. Local candidate verification is recorded separately in the handoff;
+the baseline CI results above retain their original provenance.
+No frontend version or dependency upgrade is included.
 
 Run the fictional local example with:
 

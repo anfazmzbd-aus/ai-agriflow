@@ -1,3 +1,22 @@
+# Release candidate checkpoint — 2026-12-02
+
+Sprint 3 Tasks 3.1-3.7 are closed. Task 3.7 merged through PR #16 at
+117c47eabeb9bd005ba3524906342654587d4c88. Post-merge CI 46685343554 passed
+on that exact baseline: Python 3.13.18, 625 tests, 98.38% coverage, lint,
+formatting, source typing and package builds. These are baseline results,
+not fresh release-candidate results.
+
+Version 0.2.0 is a locally verified Sprint 3 Alpha release candidate, not a
+published release. The candidate passed staged review. Published v0.1.0 remains
+the Sprint 2 Alpha. Consult Git status and explicit owner approvals for the
+current gate. Commit, push, PR, merge, annotated tag creation, tag push and
+publication each require separate explicit approval. No frontend version or
+dependency upgrade is included.
+
+## Historical Sprint 3 records and reproducible procedures
+
+Earlier checkpoint statements below retain their original provenance and do not override the current gate above.
+
 # Sprint 3 verification and handoff
 
 ## Current gate and provenance
@@ -96,7 +115,7 @@ uv export --locked --offline --no-dev --no-emit-project --format requirements.tx
 uv venv --python 3.13 "$evidenceRoot/wheel-env"
 $wheelPython = Join-Path $evidenceRoot 'wheel-env/Scripts/python.exe'
 uv pip install --offline --require-hashes --python $wheelPython --requirements "$evidenceRoot/runtime-requirements.txt"
-uv pip install --offline --no-deps --python $wheelPython "$evidenceRoot/dist/agentos_agriflow-0.1.0-py3-none-any.whl"
+uv pip install --offline --no-deps --python $wheelPython "$evidenceRoot/dist/agentos_agriflow-0.2.0-py3-none-any.whl"
 uv pip check --python $wheelPython
 uv run --no-project --no-sync --offline --python $wheelPython python -I -X utf8 "$sourceRoot/tests/packaging/verify_installed_workflow.py" --source-root $sourceRoot --artifacts "$evidenceRoot/dist" --report "$evidenceRoot/acceptance-report.json"
 ```

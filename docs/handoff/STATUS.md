@@ -1,3 +1,41 @@
+# Release candidate checkpoint — 2026-12-02
+
+Sprint 3 Tasks 3.1-3.7 are closed. Task 3.7 merged through PR #16 at
+117c47eabeb9bd005ba3524906342654587d4c88. Post-merge CI 46685343554 passed
+on that exact baseline: Python 3.13.18, 625 tests, 98.38% coverage, lint,
+formatting, source typing and package builds. These are baseline results,
+not fresh release-candidate results.
+
+Version 0.2.0 is a locally verified Sprint 3 Alpha release candidate, not a
+published release. The candidate passed staged review. Published v0.1.0 remains
+the Sprint 2 Alpha. Consult Git status and explicit owner approvals for the
+current gate. Commit, push, PR, merge, annotated tag creation, tag push and
+publication each require separate explicit approval. No frontend version or
+dependency upgrade is included.
+
+## Fresh candidate verification - 2026-12-02
+
+Windows Python 3.13.14, uv 0.9.16. Normal network lock in a temporary copy,
+offline worktree lock and offline locked dev sync passed. Both lock diffs
+changed only the root version; dependencies and hashes remain unchanged.
+The two earlier offline lock failures remain historical cache-metadata failures.
+
+Fresh candidate: 30 focused tests and 625 full tests passed; 98.38% coverage,
+unchanged 80% gate. Ruff lint/format, source/configured/targeted MyPy, strict
+MkDocs, offline builds, fresh installed-wheel verifier and uv pip check passed.
+Project, lock, wheel, sdist and installed identities independently match
+agentos-agriflow 0.2.0. Installed imports resolve from site-packages; all 47
+versions match the lock. Demo, failure recovery and managed shutdown passed.
+CLI root/health/help exit 0; invalid command exits 2 as expected.
+No release-candidate GitHub CI, tag or publication is implied.
+Evidence directory: C:/Users/USER/AppData/Local/Temp/agentos-v020-recovery-581fb6e21aab4516a492072bb48fb145
+This STATUS update is excluded from archives; no packaged input changed.
+The candidate passed staged review; consult Git status and explicit owner approvals for the current gate.
+
+## Historical Sprint 3 records and reproducible procedures
+
+Earlier checkpoint statements below retain their original provenance and do not override the current gate above.
+
 # Current handoff — Sprint 3 Task 3.7 — 2026-12-01
 
 Task 3.6 is closed through PR #15, standard merge

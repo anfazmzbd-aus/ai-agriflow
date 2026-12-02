@@ -56,6 +56,13 @@ def _normalize(name: str) -> str:
     return name.lower().replace("_", "-").replace(".", "-")
 
 
+def _project(source: Path) -> tuple[str, str]:
+    project = tomllib.loads((source / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    name, version = project["name"], project["version"]
+    _require(isinstance(name, str) and isinstance(version, str), "invalid project identity")
+    return str(name), str(version)
+
+
 def _check_names(names: list[str]) -> None:
     excluded = {
         ".git",
@@ -103,7 +110,9 @@ def _archives(source: Path, artifacts: Path) -> dict[str, object]:
                 )
                 modules += 1
         wheel_members = len(names)
-        backend = archive.read("agentos_agriflow-0.1.0.dist-info/WHEEL").decode()
+        name, version = _project(source)
+        dist_info = f"{_normalize(name).replace('-', '_')}-{version}.dist-info"
+        backend = archive.read(f"{dist_info}/WHEEL").decode()
     with tarfile.open(sdists[0]) as archive:
         names = archive.getnames()
         _check_names(names)
@@ -165,8 +174,10 @@ def _installation(source: Path) -> dict[str, object]:
         (_normalize(dist.metadata["Name"]), dist.version) for dist in metadata.distributions()
     ]
     _require(all(pair in locked for pair in installed), "installed version differs from lock")
-    dist = metadata.distribution("agentos-agriflow")
-    _require(dist.version == "0.1.0", "distribution version changed")
+    name, version = _project(source)
+    dist = metadata.distribution(name)
+    _require(_normalize(dist.metadata["Name"]) == _normalize(name), "distribution name changed")
+    _require(dist.version == version, "distribution version changed")
     _require(dist.metadata["Requires-Python"] == ">=3.13", "Python requirement changed")
     return {
         "imports": imports,
