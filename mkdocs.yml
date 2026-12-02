@@ -1,5 +1,5 @@
 site_name: AgentOS AgriFlow
-site_description: Early-stage AgentOS framework and AgriFlow reference application — v0.1.0 Alpha.
+site_description: Early-stage AgentOS framework and AgriFlow reference application — v0.2.0 Alpha release candidate.
 repo_name: agentos-agriflow
 theme:
   name: material

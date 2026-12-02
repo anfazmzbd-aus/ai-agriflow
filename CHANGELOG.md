@@ -3,6 +3,37 @@
 Notable changes to AgentOS AgriFlow are recorded here. This changelog also serves as
 the release notes for each tagged version.
 
+## [0.2.0] — Sprint 3 Alpha release candidate
+
+Not published. Proposed as a GitHub pre-release; not production-ready.
+
+### Added
+
+- Immutable validated DAG topology and deterministic ordering.
+- Typed node contexts, handlers and independent per-run result ownership.
+- Sequential asynchronous execution with fail-fast behavior, retained results,
+  exception chaining and cancellation propagation.
+- Runtime-managed workflow admission and shutdown protection.
+- Typed Agent and Tool adapter factories, preserving existing component APIs.
+- Fictional Sri Lankan dry-spell briefing with injected rainfall and soil-moisture providers.
+- Recovery tests and isolated installed-package verification.
+
+Existing linear workflows remain supported.
+
+### Verification
+
+Sprint 3 baseline 117c47eabeb9bd005ba3524906342654587d4c88 passed 625 tests
+with 98.38% coverage on Python 3.13.18 in post-merge CI 46685343554.
+Final candidate and tagged-artifact verification must be recorded separately.
+
+### Known limitations
+
+Sequential in-process execution; one active run per executor/managed Runtime;
+shallow payload immutability; cooperative cancellation and caller-owned cleanup.
+No automatic retry, timeout scheduler, durable execution or distributed orchestration.
+The demonstration is fictional and provides no forecast or farming advice.
+GitHub pre-release publication does not imply PyPI publication.
+
 ## [0.1.0] — Alpha
 
 Initial Sprint 2 framework release. This is an early, in-process framework and
