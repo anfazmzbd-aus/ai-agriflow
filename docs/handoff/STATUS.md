@@ -1,3 +1,89 @@
+# v0.3.0 Sprint 4 Alpha release preparation — 2026-12-07
+
+Version 0.3.0 is in local candidate preparation, not published.
+[v0.2.0 Sprint 3 Alpha](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.2.0) remains the published
+GitHub pre-release. Sprint 4 Tasks 4.1-4.5 are merged through
+[PR #22](https://github.com/anfazmzbd-aus/ai-agriflow/pull/22), baseline
+[6211819](https://github.com/anfazmzbd-aus/ai-agriflow/commit/62118195f6eb454ea7e664e9c46035b201164c93).
+[Post-merge CI 47780756031](https://github.com/anfazmzbd-aus/ai-agriflow/actions/runs/47780756031) is baseline
+evidence: Python 3.13.18, 634 Python tests, 98.28% coverage, 18 Node tests and
+13 browser tests. Fresh candidate evidence is recorded separately in STATUS.md.
+Consult Git status and explicit owner approvals for the current gate. Staging,
+commit, push, PR, merge, annotated-tag creation, tag push and publication each
+require separate approval. Preserve existing worktrees, local edits and stash.
+
+## Current local candidate acceptance — 2026-12-07
+
+Local v0.3.0 candidate acceptance passed. Git status and explicit owner
+approvals determine the current release gate. Version 0.3.0 remains unpublished;
+staging, commit, push, PR, merge, tagging and publication require their separate
+explicit approvals.
+
+The rebuilt sdist excluded tsconfig.tsbuildinfo while the generated cache was
+present during packaging. Archive hygiene and source correspondence passed.
+The archived frontend README's corrected permanent GitHub verification link
+was verified. Fresh installed-wheel and extracted-sdist acceptance passed,
+including exact isolated JSON output, the real dashboard click and the
+real-Python 390 px browser case with retries disabled.
+
+The 634 Python tests, 98.28% coverage, 18 Node tests and 13 browser tests came
+from the earlier full local candidate run. The corrected-artifact run exercised
+focused acceptance checks; it did not rerun those full suites. These local
+results are separate from Sprint 4 baseline GitHub CI evidence above.
+
+Acceptance carries forward for these exact local candidate files:
+- Wheel SHA-256: 26a9e8b29d16afaa8f6b13142478ec70cd3d7da23cba79021e087b626b6c5c21
+- Sdist SHA-256: d44e02b523b2e4e8052a56ec0a8dd705487817fa0f611f8d6509665a3846f7f9
+
+Corrected-artifact reports, archive checks, source fingerprints and patch:
+C:/Users/USER/AppData/Local/Temp/agentos-v030-verify-1q5i8_jo/corrected-rnwntkcx.
+The earlier diagnostic artifacts and failures below are preserved as historical
+evidence; their blocked state does not describe current candidate acceptance.
+
+## Historical initial v0.3.0 diagnostic checkpoint — 2026-12-07
+
+
+Windows Python 3.13.14, Node 24.11.1, npm 11.21.3, uv 0.9.16.
+Candidate verification exited 0: locked dev sync; 634 Python tests at 98.28%
+coverage (unchanged 80% gate); Ruff lint/format; source MyPy; strict external
+MkDocs; npm ci; 18 Node runner tests; typecheck; production build; locked
+Chromium install; 13 browser tests including the real Python 390 px case.
+These are fresh local results, separate from baseline GitHub CI 47780756031.
+No candidate GitHub CI run or publication is implied.
+
+A first offline uv lock resolved nine changed entries and was rejected. Its
+lock/diff are retained externally. Restoring the baseline lock and running a
+normal network-enabled lock without upgrade flags changed only root 0.2.0 to
+0.3.0; all dependency pins, sources, markers and hashes are unchanged.
+An offline hash-locked wheel runtime installation could not find
+charset-normalizer 3.4.9 in cache; the exact hash-locked network retry passed.
+
+Offline wheel/sdist builds exited 0. Package and root-lock metadata identify
+agentos-agriflow 0.3.0. A fresh external wheel environment passed uv pip check
+(47 packages), the existing isolated installed-package verifier, and direct
+python -I -m apps.agriflow.browser_demo with strict UTF-8 JSON and exact briefing.
+The exact sdist was extracted externally; its own locked Python/npm setup and
+production build passed. The shipped manual startup on 3043 and real click
+passed; after stopping that server, its real-Python 390 px Playwright case
+passed with retries disabled, one empty POST and exact response/rendered text.
+
+Release acceptance is BLOCKED: the sdist includes generated
+agriflow-nextjs/tsconfig.tsbuildinfo after the frontend build. The dedicated
+archive-hygiene check exited 1; functional checks do not waive this defect.
+A scope decision is required before adding **/*.tsbuildinfo to sdist exclusions.
+The shipped frontend guide also links to docs/handoff/VERIFICATION.md, which
+is excluded from the sdist by existing policy. Its quick-start commands work;
+the absent verification link needs an approved documentation correction.
+No packaging-rule, verifier or application implementation change was made.
+Only the confirmed task-generated next-env.d.ts imports were restored.
+
+Evidence, command logs, rejected lock, reports, archive members, checksums and
+candidate fingerprints are external: C:/Users/USER/AppData/Local/Temp/agentos-v030-verify-1q5i8_jo.
+The retained distributions are diagnostic candidates, not publication-approved.
+Consult Git status and explicit owner approvals; stop at unstaged review.
+
+## Historical dashboard handoff (earlier checkpoint)
+
 # Sprint 4 dashboard handoff — 2026-12-07
 
 Sprint 4 Tasks 4.1-4.4 are merged. Task 4.5 is a documentation and local

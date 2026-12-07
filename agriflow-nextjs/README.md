@@ -41,7 +41,7 @@ It uses synthetic readings, never live weather, classifications or advice.
 
 ## Repeatable checks
 
-See [handoff verification](../docs/handoff/VERIFICATION.md#sprint-4-reproducible-commands)
+See [Sprint 4 verification guide on GitHub](https://github.com/anfazmzbd-aus/ai-agriflow/blob/62118195f6eb454ea7e664e9c46035b201164c93/docs/handoff/VERIFICATION.md)
 for locked Chromium installation, runner tests, typecheck, build and browser
 tests. Playwright owns a separate production server on free loopback port
 3144, with retries disabled; do not start a manual server on that port.

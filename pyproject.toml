@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agentos-agriflow"
-version = "0.2.0"
+version = "0.3.0"
 description = "AgentOS framework and AgriFlow application platform."
 readme = "README.md"
 requires-python = ">=3.13"
@@ -95,6 +95,7 @@ exclude = [
   "**/__pycache__/**",
   "**/*.pyc",
   "**/*.pyo",
+  "**/*.tsbuildinfo",
   "**/.pytest_cache",
   "**/.pytest_cache/**",
   "**/.pytest_cache_temp",

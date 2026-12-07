@@ -5,16 +5,17 @@ Build AgentOS, a reusable Python DAG-based AI agent runtime, with AgriFlow as it
 
 ## Current checkpoint
 
-Sprint 4 Tasks 4.1-4.4 are merged. Task 4.5 is a documentation and local
-verification candidate based on [167a62f](https://github.com/anfazmzbd-aus/ai-agriflow/commit/167a62fdb7094f4e633d95236e1631e2826478b8).
+Version 0.3.0 is in local candidate preparation, not published.
+[v0.2.0 Sprint 3 Alpha](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.2.0) remains the published
+GitHub pre-release. Sprint 4 Tasks 4.1-4.5 are merged through
+[PR #22](https://github.com/anfazmzbd-aus/ai-agriflow/pull/22), baseline
+[6211819](https://github.com/anfazmzbd-aus/ai-agriflow/commit/62118195f6eb454ea7e664e9c46035b201164c93).
+[Post-merge CI 47780756031](https://github.com/anfazmzbd-aus/ai-agriflow/actions/runs/47780756031) is baseline
+evidence: Python 3.13.18, 634 Python tests, 98.28% coverage, 18 Node tests and
+13 browser tests. Fresh candidate evidence is recorded separately in STATUS.md.
 Consult Git status and explicit owner approvals for the current gate. Staging,
-commit, push, PR and merge each require separate approval. No version, tag or
-release publication change is included. Versioning, tag creation, tag push and
-publication each require separate explicit approval.
-
-[v0.2.0 Sprint 3 Alpha](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.2.0) is a published GitHub
-pre-release. Sprint 4 merges are later main changes, not a new published release.
-The local dashboard runs fictional synthetic data, not forecasts or farming advice.
+commit, push, PR, merge, annotated-tag creation, tag push and publication each
+require separate approval. Preserve existing worktrees, local edits and stash.
 
 This remains a reconstructed baseline, not an authoritative migration.
 
