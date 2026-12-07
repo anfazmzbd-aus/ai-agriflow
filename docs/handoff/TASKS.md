@@ -1,3 +1,36 @@
+# Sprint 4 dashboard handoff — 2026-12-07
+
+Sprint 4 Tasks 4.1-4.4 are merged. Task 4.5 is a documentation and local
+verification candidate based on [167a62f](https://github.com/anfazmzbd-aus/ai-agriflow/commit/167a62fdb7094f4e633d95236e1631e2826478b8).
+Consult Git status and explicit owner approvals for the current gate. Staging,
+commit, push, PR and merge each require separate approval. No version, tag or
+release publication change is included. Versioning, tag creation, tag push and
+publication each require separate explicit approval.
+
+[v0.2.0 Sprint 3 Alpha](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.2.0) is a published GitHub
+pre-release. Sprint 4 merges are later main changes, not a new published release.
+The local dashboard runs fictional synthetic data, not forecasts or farming advice.
+
+## Merged milestones
+
+- 4.1 Python bridge: [PR #18](https://github.com/anfazmzbd-aus/ai-agriflow/pull/18); [post-merge CI 47183337947](https://github.com/anfazmzbd-aus/ai-agriflow/actions/runs/47183337947).
+- 4.2 Next.js endpoint: [PR #19](https://github.com/anfazmzbd-aus/ai-agriflow/pull/19); [post-merge CI 47346739698](https://github.com/anfazmzbd-aus/ai-agriflow/actions/runs/47346739698).
+- 4.3 Dashboard panel: [PR #20](https://github.com/anfazmzbd-aus/ai-agriflow/pull/20); [post-merge CI 47530478903](https://github.com/anfazmzbd-aus/ai-agriflow/actions/runs/47530478903).
+- 4.4 Browser tests and Linux CI: [PR #21](https://github.com/anfazmzbd-aus/ai-agriflow/pull/21); [post-merge CI 47743921346](https://github.com/anfazmzbd-aus/ai-agriflow/actions/runs/47743921346).
+
+The briefing uses only synthetic data. POST /api/demo/dry-spell accepts an
+empty body and no query; it admits one run per Node process. This is a local,
+in-process demonstration, not a public production service. No retries run
+automatically. The browser suite has one real Python case at 390 CSS pixels
+(document, panel and result-width assertions) and 12 controlled-response cases.
+The earlier Task 4.3 duplicate-request trace remains unexplained historical
+evidence; later passing one-click tests do not establish its cause.
+
+Task 4.5: document and locally verify the dashboard handoff; candidate only.
+No next task or release operation is authorized by passing local checks.
+
+## Historical records (earlier gates; not active instructions)
+
 # Release candidate checkpoint — 2026-12-02
 
 Sprint 3 Tasks 3.1-3.7 are closed. Task 3.7 merged through PR #16 at

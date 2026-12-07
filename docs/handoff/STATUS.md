@@ -1,3 +1,59 @@
+# Sprint 4 dashboard handoff — 2026-12-07
+
+Sprint 4 Tasks 4.1-4.4 are merged. Task 4.5 is a documentation and local
+verification candidate based on [167a62f](https://github.com/anfazmzbd-aus/ai-agriflow/commit/167a62fdb7094f4e633d95236e1631e2826478b8).
+Consult Git status and explicit owner approvals for the current gate. Staging,
+commit, push, PR and merge each require separate approval. No version, tag or
+release publication change is included. Versioning, tag creation, tag push and
+publication each require separate explicit approval.
+
+[v0.2.0 Sprint 3 Alpha](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.2.0) is a published GitHub
+pre-release. Sprint 4 merges are later main changes, not a new published release.
+The local dashboard runs fictional synthetic data, not forecasts or farming advice.
+
+## Merged milestones
+
+- 4.1 Python bridge: [PR #18](https://github.com/anfazmzbd-aus/ai-agriflow/pull/18); [post-merge CI 47183337947](https://github.com/anfazmzbd-aus/ai-agriflow/actions/runs/47183337947).
+- 4.2 Next.js endpoint: [PR #19](https://github.com/anfazmzbd-aus/ai-agriflow/pull/19); [post-merge CI 47346739698](https://github.com/anfazmzbd-aus/ai-agriflow/actions/runs/47346739698).
+- 4.3 Dashboard panel: [PR #20](https://github.com/anfazmzbd-aus/ai-agriflow/pull/20); [post-merge CI 47530478903](https://github.com/anfazmzbd-aus/ai-agriflow/actions/runs/47530478903).
+- 4.4 Browser tests and Linux CI: [PR #21](https://github.com/anfazmzbd-aus/ai-agriflow/pull/21); [post-merge CI 47743921346](https://github.com/anfazmzbd-aus/ai-agriflow/actions/runs/47743921346).
+
+The briefing uses only synthetic data. POST /api/demo/dry-spell accepts an
+empty body and no query; it admits one run per Node process. This is a local,
+in-process demonstration, not a public production service. No retries run
+automatically. The browser suite has one real Python case at 390 CSS pixels
+(document, panel and result-width assertions) and 12 controlled-response cases.
+The earlier Task 4.3 duplicate-request trace remains unexplained historical
+evidence; later passing one-click tests do not establish its cause.
+
+## Fresh Task 4.5 local verification — 2026-12-07
+
+Windows Python 3.13.14, uv 0.9.16, Node 24.11.1, npm 11.21.3;
+Next.js 16.4.5 and Playwright 1.65.2 retain the committed locks.
+The documented repository-root uv sync and frontend npm.cmd ci/build passed
+(exit 0). The exact documented Node start command served 127.0.0.1:3043;
+a real Chromium click observed zero demo requests on load, one empty POST,
+HTTP 200 and the complete response rendered unchanged (5.0 mm, 18.0%, final
+disclaimer). Ctrl+C intentionally stopped the manual server.
+
+Fresh frontend commands all exited 0: locked Chromium installation with
+--with-deps, 18 Node runner tests, typecheck, production build and 13
+Playwright cases (one real Python 390 px case and 12 controlled cases).
+Fresh repository-root commands exited 0: locked dev sync, pytest (634 passed,
+98.28% coverage; unchanged 80% gate), Ruff lint and format, source MyPy,
+strict MkDocs with external output, and offline wheel/sdist builds.
+These are local Task 4.5 results, separate from the linked Task 4.4 Linux CI.
+No new Task 4.5 GitHub CI execution is implied. MkDocs emitted informational
+not-in-nav entries and its upstream theme notice, without strict-build failure.
+
+Logs, reports, manual response, candidate patch/fingerprints and distributions
+are external: C:/Users/USER/AppData/Local/Temp/agentos-task45-verify-8_1vajyi.
+uv fell back from hardlinks to copies across filesystems; installation passed.
+No dependency, application, CI or release change is part of this candidate.
+Consult Git status and explicit owner approval for the current gate.
+
+## Historical records (earlier gates; not active instructions)
+
 # Task 4.4 browser-test candidate
 
 Baseline: 034f8bf8d0b7bd8b6c9c867c1f05daf3c9827a5a. Local candidate in
