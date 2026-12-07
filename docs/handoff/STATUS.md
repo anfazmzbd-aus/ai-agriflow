@@ -1,3 +1,59 @@
+# Task 4.4 browser-test candidate
+
+Baseline: 034f8bf8d0b7bd8b6c9c867c1f05daf3c9827a5a. Local candidate in
+E:/Projects/ai-agriflow-task-4.4, feat/4.4-dashboard-browser-tests.
+Determine the current gate from Git status and explicit owner approvals.
+Implementation, local verification and staged review passed. Consult Git status
+and explicit owner approval for the current gate.
+Staging, commit, push, PR and merge require separate approvals.
+
+Playwright 1.65.2 is pinned as a dev dependency; only playwright and
+playwright-core are added transitively. All prior dependency entries,
+including Next.js 16.4.5, remain unchanged. The existing Python CI job is
+preserved; a separate Node 24 / Python 3.13 browser job prepares locked
+Python/frontend environments, Chromium with Linux dependencies, the 18
+runner tests, frontend typecheck, production build and browser suite.
+
+Local Windows verification: Node 24.11.1, npm 11.6.2, Python 3.13.14,
+uv 0.9.16, Chromium headless shell 159.0.8154.6 / revision 1255.
+Locked sync, npm ci, 18 runner tests, typecheck and production build passed.
+The full browser suite passed 13 cases: one real Python workflow and 12
+per-test controlled responses. Three additional real one-click runs passed
+with retries disabled. Each real run observed zero requests on load, then
+exactly one empty POST; response and raw DOM text matched the independently
+specified complete fictional briefing. No duplicate occurred. The earlier
+Task 4.3 two-request trace remains unexplained; this does not identify its cause.
+
+Controlled cases cover held pending feedback, busy, timeout, generic failure,
+malformed JSON, each invalid envelope field, stale-result clearing and user
+retry. No production defect or production-code change was needed. Workers=1,
+retries=0, no fixed sleeps, fresh page/context per test. The occupied-port
+fixture produced the expected clear startup failure (exit 1); tests never
+attached to that fixture. Playwright owned and stopped the production servers.
+
+Reports, request attachments, failure trace destinations, gate logs and
+fingerprints are external: C:/Users/USER/AppData/Local/Temp/agentos-task44-verification.
+The full browser download was cancelled after slow progress; the supported
+locked headless-shell installation passed instead. One reporter-validation
+invocation ran from the wrong directory (npm ENOENT); its corrected run passed.
+These are local Windows results. The new GitHub Linux job has not run yet.
+Python tests/coverage were not rerun for this test-infrastructure-only task.
+
+Fresh narrow-screen verification — 2026-12-06: the real Python case uses a
+390 x 844 CSS-pixel viewport before navigation. All four real runs passed:
+document scrollWidth/clientWidth 390/390, panel edges 17/373 within the
+390 px viewport, and result scrollWidth/clientWidth 314/314. Existing exact
+response, raw text, one-click and empty-POST checks remain intact.
+Fresh frontend typecheck and production build passed; the full browser suite
+passed 13 tests, followed by three additional real Python cases with retries
+explicitly disabled. The earlier 18 runner tests retain their original local
+provenance. GitHub/Linux browser CI remains pending. An initial typecheck
+invocation from the repository root failed with npm ENOENT; the corrected
+frontend-directory invocation passed. Fresh logs and reports are retained in
+the external evidence directory's narrow-review subdirectory.
+
+## Historical handoff follows
+
 # Release candidate checkpoint — 2026-12-02
 
 Sprint 3 Tasks 3.1-3.7 are closed. Task 3.7 merged through PR #16 at

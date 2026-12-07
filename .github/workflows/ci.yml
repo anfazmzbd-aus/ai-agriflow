@@ -28,3 +28,33 @@ jobs:
         run: uv run mypy src
       - name: Build source distribution and wheel
         run: uv build
+
+  browser:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agriflow-nextjs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: astral-sh/setup-uv@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Prepare locked Python workflow
+        working-directory: .
+        run: uv sync --locked --python 3.13
+      - name: Install locked frontend dependencies
+        run: npm ci
+      - name: Install locked Chromium and Linux dependencies
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Runner unit tests
+        run: node --test lib/python-demo-runner.test.mjs
+      - name: Frontend typecheck
+        run: npm run typecheck
+      - name: Production build
+        run: npm run build
+      - name: Dashboard browser tests
+        run: npm run test:e2e
