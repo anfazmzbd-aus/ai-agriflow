@@ -1,19 +1,52 @@
-# AgriFlow AI — Next.js web frontend
+# AgriFlow dashboard operator guide
 
-Responsive marketing website + functional farmer dashboard UI + chat API proxy. Developed as the **frontend starter** for the `agriflow-agent-platform` Python capstone. Agricultural intelligence functionality remains **planned** unless connected to a working backend and validated data providers.
+## Local dashboard quick start
 
-## Setup (Windows 11 PowerShell)
+Begin in the repository root of a checkout containing Sprint 4 (Task 4.4
+baseline 167a62fdb7094f4e633d95236e1631e2826478b8 or later), not the v0.2.0
+tag. Install Python 3.13, uv, and Node 24 with npm. No API key, dotenv file
+or external agricultural service is needed for the briefing. These commands
+use this checkout's Python environment and committed frontend lockfile.
+
+In Windows PowerShell, from the repository root:
 
 ```powershell
-npm install
-Copy-Item .env.example .env.local
-# Leave AGRIFLOW_API_BASE_URL unset (remove or comment it in .env.local) to use the offline chat preview.
-npm run dev
+uv sync --locked --python 3.13
+Set-Location -LiteralPath '.\agriflow-nextjs'
+npm.cmd ci
+npm.cmd run build
+node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3043
 ```
 
-Open http://localhost:3000. Routes: `/` (landing), `/dashboard` (interactive dashboard), `/api/health` (status) and `/api/assistant` (server API proxy). `public/original-concept.html` preserves the initial landing prototype.
+Leave that terminal running. Open <http://127.0.0.1:3043/dashboard> and select
+**Run fictional briefing** in the **Dry-spell briefing demo** panel. No demo
+request runs on page load. One activation sends one empty POST to
+`/api/demo/dry-spell`; repeated activation is disabled while pending.
+The returned text is:
 
-## Integrate with the Python FastAPI backend
+```text
+AgriFlow DEMO — fictional Sri Lankan dry-spell briefing
+Site: Fictional dry-zone plot, Sri Lanka
+Rainfall (fictional, last 7 days): 5.0 mm
+Soil moisture (fictional): 18.0%
+Summary: Both inputs are synthetic; this briefing demonstrates workflow composition.
+This is a reference demonstration, not a forecast or farming recommendation.
+```
+
+Use **Ctrl+C** in the terminal to stop the server. Port 3043 must be free.
+The endpoint admits one run per Node process; overlapping requests report
+busy. Timeout and other failures restore the same button for an explicit
+user retry. This local demo has no authentication or public-service hardening.
+It uses synthetic readings, never live weather, classifications or advice.
+
+## Repeatable checks
+
+See [handoff verification](../docs/handoff/VERIFICATION.md#sprint-4-reproducible-commands)
+for locked Chromium installation, runner tests, typecheck, build and browser
+tests. Playwright owns a separate production server on free loopback port
+3144, with retries disabled; do not start a manual server on that port.
+
+## Optional chat proxy (separate from the briefing)
 
 Set `AGRIFLOW_API_BASE_URL=http://127.0.0.1:8000` in `.env.local`, and optionally `AGRIFLOW_CHAT_PATH=/api/v1/chat`. The Next.js server will POST to this upstream endpoint. **The current capstone's API route is not verified; implement or adapt the contract below.** The browser never sends the private token directly to the backend.
 
@@ -31,15 +64,13 @@ Set `AGRIFLOW_API_BASE_URL=http://127.0.0.1:8000` in `.env.local`, and optionall
 
 The proxy adds `mode:"live"` only when the backend responds successfully with a valid `answer`. Without `AGRIFLOW_API_BASE_URL`, a clear non-generative offline demo response is returned. If the configured API fails, the UI shows an error rather than silently presenting fabricated live results. URLs in returned sources are linked only if HTTPS. The proxy uses a 15-second timeout and avoids caching results.
 
-## Development checks
+## Deployment boundary
 
-```powershell
-npm run typecheck
-npm run build
-npm start
-```
+This Node-hosted app includes server routes and is not a static export.
+The local Python environment must exist at the repository root. The fictional
+briefing does not require the optional chat backend. Production deployment,
+authentication, quotas and real validated data require separate work.
 
-## Deployment and safety
 
 - Keep `.env.local` uncommitted. Put any service tokens in server-side environment variables.
 - Protect API endpoints with authentication, authorization, quotas and abuse protections before public deployment. This starter is **not** a complete production backend.

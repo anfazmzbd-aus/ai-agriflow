@@ -6,7 +6,7 @@ product.
 
 ## Version
 
-Current release: [0.1.0 Alpha GitHub pre-release](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.1.0).
+Current release: [0.2.0 Sprint 3 Alpha GitHub pre-release](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.2.0).
 It is an early-stage release, not production-ready.
 
 ## Stack
@@ -50,29 +50,14 @@ third-party locked packages and found no matching advisories in that database sn
 this is not a guarantee against unknown or future advisories. The release is not
 production-ready. This paragraph records the historical Sprint 2 release checkpoint.
 
-## Sprint 3 Alpha release candidate
+## Sprint 3 release and Sprint 4 dashboard
 
-Sprint 3 Tasks 3.1-3.7 are closed. Task 3.7 merged through PR #16 at
-117c47eabeb9bd005ba3524906342654587d4c88. Post-merge CI 46685343554 passed
-on that exact baseline: Python 3.13.18, 625 tests, 98.38% coverage, lint,
-formatting, source typing and package builds. These are baseline results,
-not fresh release-candidate results.
+Version 0.2.0 is the published Sprint 3 Alpha GitHub pre-release. Sprint 4
+adds the local dashboard demonstration on main after that release; it is
+not included in the v0.2.0 tag and does not imply a newer release.
 
-Version 0.2.0 is a locally verified Sprint 3 Alpha release candidate.
-It is not published or production-ready. Published v0.1.0 remains the Sprint 2
-Alpha. Local candidate verification is recorded separately in the handoff;
-the baseline CI results above retain their original provenance.
-No frontend version or dependency upgrade is included.
+Run the fictional briefing using the [Windows dashboard quick start](agriflow-nextjs/README.md#local-dashboard-quick-start).
 
-Run the fictional local example with:
-
-```console
-uv run --locked --no-sync python -m examples.agriflow_dry_spell
-```
-
-It uses injected synthetic readings and offers no forecast or farming advice.
-See [verification and package acceptance](docs/handoff/VERIFICATION.md) for commands,
-source provenance, known limits and the current gate.
 
 ## Known Limitations
 
@@ -111,3 +96,30 @@ source provenance, known limits and the current gate.
 - `main` stays stable.
 - Feature branches may use names such as `feature/runtime` or `feature/event-bus`.
 - Sprint releases should be tagged as `v0.1.0`, `v0.2.0`, and onward.
+
+## Historical Sprint 3 candidate checkpoint — before publication
+
+Sprint 3 Tasks 3.1-3.7 are closed. Task 3.7 merged through PR #16 at
+117c47eabeb9bd005ba3524906342654587d4c88. Post-merge CI 46685343554 passed
+on that exact baseline: Python 3.13.18, 625 tests, 98.38% coverage, lint,
+formatting, source typing and package builds. These are baseline results,
+not fresh release-candidate results.
+
+Version 0.2.0 is a locally verified Sprint 3 Alpha release candidate.
+It is not published or production-ready. Published v0.1.0 remains the Sprint 2
+Alpha. Local candidate verification is recorded separately in the handoff;
+the baseline CI results above retain their original provenance.
+No frontend version or dependency upgrade is included.
+
+Run the fictional local example with:
+
+```console
+uv run --locked --no-sync python -m examples.agriflow_dry_spell
+```
+
+It uses injected synthetic readings and offers no forecast or farming advice.
+See [verification and package acceptance](docs/handoff/VERIFICATION.md) for commands,
+source provenance, known limits and the current gate.
+
+This historical candidate wording predates the published v0.2.0 release;
+the active release statement above supersedes it.

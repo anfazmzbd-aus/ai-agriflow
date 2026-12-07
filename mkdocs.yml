@@ -1,5 +1,5 @@
 site_name: AgentOS AgriFlow
-site_description: Early-stage AgentOS framework and AgriFlow reference application — v0.2.0 Alpha release candidate.
+site_description: Published v0.2.0 Sprint 3 Alpha pre-release; Sprint 4 dashboard on main.
 repo_name: agentos-agriflow
 theme:
   name: material
