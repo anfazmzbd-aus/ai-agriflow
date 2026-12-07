@@ -9,6 +9,11 @@ product.
 Current release: [0.2.0 Sprint 3 Alpha GitHub pre-release](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.2.0).
 It is an early-stage release, not production-ready.
 
+Version 0.3.0 Sprint 4 Alpha is in local preparation and is not published.
+See [candidate release notes](CHANGELOG.md#030--sprint-4-alpha-candidate-in-preparation).
+The wheel supplies the Python bridge; the sdist includes the frontend source
+and lockfile for building the dashboard using its operator guide.
+
 ## Stack
 
 - Python >=3.13

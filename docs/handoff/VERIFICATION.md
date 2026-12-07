@@ -1,3 +1,19 @@
+# v0.3.0 Sprint 4 Alpha release preparation — 2026-12-07
+
+Version 0.3.0 is in local candidate preparation, not published.
+[v0.2.0 Sprint 3 Alpha](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.2.0) remains the published
+GitHub pre-release. Sprint 4 Tasks 4.1-4.5 are merged through
+[PR #22](https://github.com/anfazmzbd-aus/ai-agriflow/pull/22), baseline
+[6211819](https://github.com/anfazmzbd-aus/ai-agriflow/commit/62118195f6eb454ea7e664e9c46035b201164c93).
+[Post-merge CI 47780756031](https://github.com/anfazmzbd-aus/ai-agriflow/actions/runs/47780756031) is baseline
+evidence: Python 3.13.18, 634 Python tests, 98.28% coverage, 18 Node tests and
+13 browser tests. Fresh candidate evidence is recorded separately in STATUS.md.
+Consult Git status and explicit owner approvals for the current gate. Staging,
+commit, push, PR, merge, annotated-tag creation, tag push and publication each
+require separate approval. Preserve existing worktrees, local edits and stash.
+
+## Historical dashboard handoff (earlier checkpoint)
+
 # Sprint 4 dashboard handoff — 2026-12-07
 
 Sprint 4 Tasks 4.1-4.4 are merged. Task 4.5 is a documentation and local
