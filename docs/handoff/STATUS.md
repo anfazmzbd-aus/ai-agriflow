@@ -1,3 +1,31 @@
+# Sprint 5 pilot checkpoint — 2026-12-08
+
+[v0.3.0 Sprint 4 Alpha](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.3.0)
+is a published GitHub pre-release (release ID 472332237), published 2026-12-07
+at 18:54:44 Asia/Colombo. The annotated tag resolves to
+227284b17bd6941eb9740edf890e8f8e7bc5ddbf (PR #23).
+Sprint 5 starts from later PR #24 maintenance baseline
+89c5fa80f00827513e6be6a57fc0e239ddd63d13; that maintenance is outside the release.
+This is an Alpha demonstration, not production-ready or a PyPI publication.
+
+The owner authorized Tasks 5.1–5.5 in order, focused commits, branch push, one
+draft PR and readiness after final verification. Stop before merge. See
+[SPRINT-5-PLAN.md](SPRINT-5-PLAN.md) for scope, contracts and benchmark.
+
+## Task 5.1 local verification — 2026-12-08T20:36:06+05:30
+
+Release API and annotated remote tag verified. Locked Python 3.13 environment
+prepared. Full pytest, Ruff lint/format, source and configured MyPy, strict
+MkDocs, offline wheel/sdist build and git diff --check all exited 0.
+Exact commands, outputs and timings: C:/Users/USER/AppData/Local/Temp/agriflow-sprint5-pilot/events.jsonl and 5.1-*.log.
+No product decision was requested; filesystem access approval was required.
+Historical candidate evidence below is preserved, not promoted to Sprint 5 results.
+
+## Historical release-preparation evidence — 2026-12-07
+
+The following dated candidate records retain their original provenance. Their
+unpublished wording does not describe the current published release.
+
 # v0.3.0 Sprint 4 Alpha release preparation — 2026-12-07
 
 Version 0.3.0 is in local candidate preparation, not published.

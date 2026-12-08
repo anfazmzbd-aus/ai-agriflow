@@ -11,15 +11,13 @@ memory, models, workflows, adapters, telemetry, and runtime composition.
 
 ## Published release and current main
 
-[v0.2.0 — Sprint 3 Alpha](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.2.0)
-is a published GitHub pre-release, not a production-ready release. It includes
-validated DAG topology, typed contexts, sequential execution, managed Runtime
-admission, Agent/Tool adapters and the fictional offline dry-spell demo.
-
-Sprint 4 dashboard execution and browser tests were subsequently merged into
-[main](https://github.com/anfazmzbd-aus/ai-agriflow/commit/167a62fdb7094f4e633d95236e1631e2826478b8).
-These later changes are not included in the v0.2.0 tag. The dashboard briefing
-uses synthetic data and is not a forecast or farming recommendation.
+[v0.3.0 Sprint 4 Alpha](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.3.0)
+is a published GitHub pre-release (release ID 472332237), published 2026-12-07
+at 18:54:44 Asia/Colombo. The annotated tag resolves to
+227284b17bd6941eb9740edf890e8f8e7bc5ddbf (PR #23).
+Sprint 5 starts from later PR #24 maintenance baseline
+89c5fa80f00827513e6be6a57fc0e239ddd63d13; that maintenance is outside the release.
+This is an Alpha demonstration, not production-ready or a PyPI publication.
 
 ## Historical Sprint 3 candidate checkpoint — before publication
 
