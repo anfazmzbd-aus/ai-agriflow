@@ -12,6 +12,17 @@ The owner authorized Tasks 5.1–5.5 in order, focused commits, branch push, one
 draft PR and readiness after final verification. Stop before merge. See
 [SPRINT-5-PLAN.md](SPRINT-5-PLAN.md) for scope, contracts and benchmark.
 
+## Task 5.3 local verification — 2026-12-08T20:43:16+05:30
+
+Strict query allowlist and empty streaming-body validation precede execution.
+44 Node tests passed, including zero execution calls for malformed queries,
+whitespace/JSON/large bodies and stream failures, and exact fixed runner arrays.
+Original timeout/admission/output-limit/recovery tests remain. Locked npm ci,
+frontend typecheck/build, 651 Python tests (98.19%), Ruff, both production MyPy
+checks, strict docs, offline packages and diff checks exited 0. No failed gates.
+Only Next.js's observed generated next-env.d.ts import rewrite was restored.
+Logs and commands are external under 5.3; no dependency or lockfile changes.
+
 ## Task 5.2 local verification — 2026-12-08T20:40:38+05:30
 
 Application-only scenario selection implemented; default APIs and exact JSON bytes

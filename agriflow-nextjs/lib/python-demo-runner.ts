@@ -1,6 +1,7 @@
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { resolve, join } from "node:path";
 import { TextDecoder } from "node:util";
+import type { Scenario } from "./demo-request";
 
 export const MAX_STDOUT_BYTES = 16_384;
 export type DemoResult = {
@@ -47,8 +48,10 @@ let active = false;
 /** Single coordinator per Node process; retain admission until the child closes. */
 export async function runDemo(
   frontendRoot = process.cwd(),
-  options: { launch?: Launch; timeoutMs?: number } = {},
+  options: { launch?: Launch; timeoutMs?: number; scenario?: Scenario } = {},
 ): Promise<DemoResult> {
+  const scenario = options.scenario ?? "default";
+  if (scenario !== "default" && scenario !== "alternate") throw new DemoFailure(502);
   if (active) throw new DemoFailure(409);
   active = true;
   try {
@@ -56,7 +59,10 @@ export async function runDemo(
     const python = join(root, ".venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
     return await new Promise<DemoResult>((accept, reject) => {
       let child: ChildProcessWithoutNullStreams;
-      try { child = (options.launch ?? launch)(python, ["-m", "apps.agriflow.browser_demo"], root); }
+      const args = scenario === "alternate"
+        ? ["-m", "apps.agriflow.browser_demo", "--scenario", "alternate"]
+        : ["-m", "apps.agriflow.browser_demo"];
+      try { child = (options.launch ?? launch)(python, args, root); }
       catch { reject(new DemoFailure(502)); return; }
       let failure: DemoFailure | undefined;
       let size = 0;
