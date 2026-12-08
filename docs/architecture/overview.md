@@ -258,3 +258,14 @@ Cancellation may interrupt unshielded cleanup; process controls retain ordinary
 Python semantics. Inputs/nested payloads and full cause chains are caller-owned.
 There is no durable storage, automatic retry/timeout, parallel/distributed
 scheduler, production agricultural integration or new release authorization.
+
+
+## Sprint 5 fictional scenario boundary
+
+Scenario selection remains application-owned. `run_demo()` retains the default
+providers; `run_demo(scenario="alternate")` injects fixed alternate providers and
+a fictional alternate request into the same managed DAG. The briefing still
+reads both typed prerequisite outcomes; there is no canned alternate response.
+HTTP accepts only omitted/default/alternate selection with an empty POST body.
+The runner maps that validated identifier to fixed shell-free argument arrays.
+No scenario contract enters AgentOS, changes provider signatures or adds live data.

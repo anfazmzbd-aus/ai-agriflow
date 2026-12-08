@@ -41,6 +41,7 @@ _EXCLUDED_CANDIDATE = (
     "AGENTS.md",
     "docs/handoff/CODEX_START.md",
     "docs/handoff/SPRINT-3-PLAN.md",
+    "docs/handoff/SPRINT-5-PLAN.md",
     "docs/handoff/STATUS.md",
     "docs/handoff/TASKS.md",
     "docs/handoff/VERIFICATION.md",

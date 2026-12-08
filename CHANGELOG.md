@@ -3,6 +3,14 @@
 Notable changes to AgentOS AgriFlow are recorded here. This changelog also serves as
 the release notes for each tagged version.
 
+## Unreleased — Sprint 5 pilot
+
+- Two fixed fictional scenarios through the same injected-provider workflow.
+- Strict optional HTTP scenario selection and application-owned Python arguments.
+- Accessible selector, exact real-Python browser tests and isolated installed-wheel
+  checks for both scenarios. Default bridge output remains unchanged.
+- Published v0.3.0 checkpoint reconciled separately from PR #24 maintenance.
+
 ## [0.3.0] — Sprint 4 Alpha
 
 Published as a [GitHub pre-release](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.3.0)

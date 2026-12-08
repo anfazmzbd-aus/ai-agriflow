@@ -93,3 +93,123 @@ that interval and must be labeled. Do not infer historical owner waits or effort
 or claim percentage speedup from unlike intervals. Raw logs stay outside Git.
 
 External evidence: C:/Users/USER/AppData/Local/Temp/agriflow-sprint5-pilot.
+
+
+## Measured pilot record — local acceptance 2026-12-08T20:53:35+05:30
+
+All local times below include Asia/Colombo UTC+05:30; GitHub timestamps retain Z.
+
+| Task | Start | End / checkpoint | Commit | Verification |
+| --- | --- | --- | --- | --- |
+| 5.1 | 2026-12-08T20:32:44+05:30 | 2026-12-08T20:36:06+05:30 | `cb33fdd` | Passed; see STATUS and external logs |
+| 5.2 | 2026-12-08T20:36:37+05:30 | 2026-12-08T20:40:38+05:30 | `811784a` | Passed; see STATUS and external logs |
+| 5.3 | 2026-12-08T20:41:06+05:30 | 2026-12-08T20:43:16+05:30 | `89d20b2` | Passed; see STATUS and external logs |
+| 5.4 | 2026-12-08T20:43:30+05:30 | 2026-12-08T20:45:41+05:30 | `4ca4db0` | Passed; see STATUS and external logs |
+| 5.5 | 2026-12-08T20:48:17+05:30 | Local acceptance 2026-12-08T20:53:35+05:30; readiness recorded externally | task(5.5) handoff commit; SHA in external final report | All local/package gates passed; final-head CI still required |
+
+Implementation began 2026-12-08T20:32:44+05:30. First real alternate browser success:
+2026-12-08T20:43:48.875+05:30 (Playwright timestamp attachment).
+Draft PR [#25](https://github.com/anfazmzbd-aus/ai-agriflow/pull/25) opened
+2026-12-08T15:18:14Z before Task 5.5 completion. First PR verify result:
+2026-12-08T15:19:27Z; both jobs green at 2026-12-08T15:19:54Z on 4ca4db0,
+run [48091888505](https://github.com/anfazmzbd-aus/ai-agriflow/actions/runs/48091888505).
+That is 100 seconds from draft opening to both green. This is
+intermediate-head evidence, not acceptance of the final handoff commit.
+Final exact-head CI, task-5.5 SHA and readiness time go into the PR and external
+final-benchmark.json after the final commit, avoiding self-referential Git hashes.
+
+### Historical comparison: Sprint 4 Tasks 4.1–4.5 only
+
+| PR | Opened (UTC) | All PR CI jobs completed (UTC) | Open to green | Job set |
+| --- | --- | --- | --- | --- |
+| [#18](https://github.com/anfazmzbd-aus/ai-agriflow/pull/18) | 2026-12-03T19:15:15Z | 2026-12-03T19:16:27Z | 72 s | verify |
+| [#19](https://github.com/anfazmzbd-aus/ai-agriflow/pull/19) | 2026-12-04T13:38:47Z | 2026-12-04T13:39:38Z | 51 s | verify |
+| [#20](https://github.com/anfazmzbd-aus/ai-agriflow/pull/20) | 2026-12-04T16:38:08Z | 2026-12-04T16:39:26Z | 78 s | verify |
+| [#21](https://github.com/anfazmzbd-aus/ai-agriflow/pull/21) | 2026-12-07T03:26:20Z | 2026-12-07T03:27:17Z | 57 s | browser, verify |
+| [#22](https://github.com/anfazmzbd-aus/ai-agriflow/pull/22) | 2026-12-07T08:23:04Z | 2026-12-07T08:24:08Z | 64 s | browser, verify |
+
+These are GitHub PR creation and exact final-head job completion timestamps,
+not hands-on effort. Sprint 4 used five PRs; this pilot uses one early draft PR.
+Historical observed delivery window from first PR opening to last PR merge is
+2026-12-03T19:15:15Z to 2026-12-07T08:28:59Z (3d 13h 13m 44s), excluding
+release and maintenance. Implementation-start/ready timestamps, owner decision
+counts, approval waits and rework for Sprint 4 are unavailable. Different scopes,
+CI job sets and draft timing prevent a defensible percentage speedup claim.
+
+Pilot scope/product decisions requested during implementation: 0. The owner merge
+decision is the separate final gate. Filesystem permission was needed for the
+owner-requested worktree outside session writable roots; actual human prompt
+count and approval wait duration are unavailable. Do not infer waits from tool
+latency. Initial CI overlapped local package work, so it is not additive delivery
+time; final-head CI waiting is measured in the external report where observable.
+Hands-on effort and a precise wait-subtracted implementation duration are
+unavailable; per-task wall intervals above include verification and tool latency.
+
+Failed verification commands: 3 (Task 5.1 pytest: 627 passed/7 setup errors from
+missing external basetemp parent; Task 5.2 initial lint/style; Task 5.2 focused
+tests: 40 passed/6 Windows stderr-newline failures). Repaired within the same
+tasks, followed by successful reruns. One additional harness console-encoding
+error occurred after successful MkDocs and was repaired without product changes.
+One read-only environment probe failed before setup; it was not a test run.
+Corrective commits: 0; repairs occurred before each focused task commit.
+No skipped tests, weakened coverage gate, lock changes or framework edits.
+
+### Final local candidate artifacts
+
+- `agentos_agriflow-0.3.0-py3-none-any.whl` SHA-256: `f92cf28fd2410f394543343ff7b70164e69ce09e689d68846fe9997ea6f04e66` (47848 bytes).
+- `agentos_agriflow-0.3.0.tar.gz` SHA-256: `1b71c1bf241f8336da145837f250f8bb2a940b11b0631b42e28523853999679f` (241892 bytes).
+
+These are unreleased Sprint 5 local candidates retaining package version 0.3.0;
+they are distinct from the published v0.3.0 assets. No version bump/publication.
+Fresh installed-wheel report: `C:/Users/USER/AppData/Local/Temp/agriflow-sprint5-pilot/5.5/wheel-report.json`.
+Fresh sdist environment/report: `C:/Users/USER/AppData/Local/Temp/agriflow-sprint5-pilot/5.5/sdist-browser/report.json`.
+All 47 installed versions matched the lock; source/archive/installed module bytes
+matched. JSON commands produced exact UTF-8/LF bytes (471 default; 473 alternate).
+Extracted sdist used its own .venv and clean locked npm install; 44 Node and
+16 browser tests passed, including both real scenarios at 390 px. Cache/env,
+generated Next output and tsbuildinfo archive hygiene passed.
+
+Python 3.13.14; Node 24.11.1; npm 11.21.3; uv 0.9.16; Next 16.4.5;
+Playwright 1.65.2. Raw commands with complete argv, cwd, start/end, exit codes,
+logs, historical API snapshots and screenshots: `C:/Users/USER/AppData/Local/Temp/agriflow-sprint5-pilot`.
+
+| Final local command group (full argv in events.jsonl) | Exit |
+| --- | --- |
+| `5.5-python-version` | 0 |
+| `5.5-node-version` | 0 |
+| `5.5-npm-version` | 0 |
+| `5.5-uv-version` | 0 |
+| `5.5-clean-npm-ci` | 0 |
+| `5.5-chromium` | 0 |
+| `5.5-node` | 0 |
+| `5.5-frontend-build` | 0 |
+| `5.5-typecheck` | 0 |
+| `5.5-browser` | 0 |
+| `5.5-pytest` | 0 |
+| `5.5-lint` | 0 |
+| `5.5-format` | 0 |
+| `5.5-mypy-src` | 0 |
+| `5.5-mypy-app` | 0 |
+| `5.5-docs` | 0 |
+| `5.5-build` | 0 |
+| `5.5-diff` | 0 |
+| `5.5-mypy-validation` | 0 |
+| `5.5-export` | 0 |
+| `5.5-wheel-venv` | 0 |
+| `5.5-wheel-runtime` | 0 |
+| `5.5-wheel-install` | 0 |
+| `5.5-wheel-pip-check` | 0 |
+| `5.5-wheel-acceptance` | 0 |
+| `5.5-sdist-sync` | 0 |
+| `5.5-sdist-npm-ci` | 0 |
+| `5.5-sdist-node` | 0 |
+| `5.5-sdist-build` | 0 |
+| `5.5-sdist-typecheck` | 0 |
+| `5.5-sdist-browser` | 0 |
+
+Review: no AgentOS/framework, dependency, lock, build-policy or CI-policy changes.
+Default bytes, six-field envelope, child admission/timeout/limits, safe failures,
+process controls, managed cleanup and explicit retry remain covered. Scenario
+values pass through both actual tool prerequisites; HTTP rejects input before
+execution and shell-free argv are fixed. This remains a local synthetic demo,
+without authentication, durable execution, live data or farming advice.

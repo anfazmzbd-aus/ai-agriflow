@@ -12,6 +12,19 @@ The owner authorized Tasks 5.1–5.5 in order, focused commits, branch push, one
 draft PR and readiness after final verification. Stop before merge. See
 [SPRINT-5-PLAN.md](SPRINT-5-PLAN.md) for scope, contracts and benchmark.
 
+## Sprint 5 task register
+
+| Task | State | Commit/evidence |
+| --- | --- | --- |
+| 5.1 | Complete | cb33fdd; release and contract reconciliation |
+| 5.2 | Complete | 811784a; Python/provider and installed JSON scenarios |
+| 5.3 | Complete | 89d20b2; strict request and runner mapping |
+| 5.4 | Complete | 4ca4db0; real two-scenario dashboard |
+| 5.5 | Local acceptance passed; final exact-head CI before ready | task(5.5) handoff commit; final SHA/CI/readiness in PR #25 and external report |
+
+Merge requires separate owner approval. Scope authorization and benchmark are
+recorded in SPRINT-5-PLAN.md; no Sprint 6 work is authorized.
+
 ## Historical release-preparation evidence — 2026-12-07
 
 The following dated candidate records retain their original provenance. Their
