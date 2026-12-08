@@ -15,7 +15,19 @@ const success = {
 };
 const generic = "The fictional briefing could not be completed. Please try again.";
 
-test("real Python: one click sends one empty POST and renders the exact fictional briefing", async ({
+const alternateBriefing = [
+  "AgriFlow DEMO — fictional Sri Lankan dry-spell briefing",
+  "Site: Fictional alternate plot, Sri Lanka",
+  "Rainfall (fictional, last 3 days): 12.5 mm",
+  "Soil moisture (fictional): 42.0%",
+  "Summary: Both inputs are synthetic; this briefing demonstrates workflow composition.",
+  "This is a reference demonstration, not a forecast or farming recommendation.",
+].join("\n");
+for (const { scenario, query, expected } of [
+  { scenario: "default", query: "", expected: briefing },
+  { scenario: "alternate", query: "?scenario=alternate", expected: alternateBriefing },
+]) {
+test(`real Python: ${scenario} one click sends one empty POST and renders exact briefing`, async ({
   page,
 }, testInfo) => {
   const requests: Request[] = [];
@@ -32,23 +44,29 @@ test("real Python: one click sends one empty POST and renders the exact fictiona
     const region = page.getByRole("region", { name: "Dry-spell briefing demo", exact: true });
     const button = region.getByRole("button", { name: "Run fictional briefing", exact: true });
     await expect(region).toHaveAttribute("aria-busy", "false");
+    const selector = region.getByRole("combobox", { name: "Fictional scenario", exact: true });
+    await expect(selector).toHaveValue("default");
+    await expect(selector.locator("option")).toHaveText(["Default fictional plot", "Alternate fictional plot"]);
+    expect(requests).toHaveLength(0);
+    if (scenario === "alternate") await selector.selectOption("alternate");
+    await page.waitForLoadState("networkidle");
     expect(requests).toHaveLength(0);
     const responsePromise = page.waitForResponse(response =>
       new URL(response.url()).pathname === endpoint);
     await button.click();
     const response = await responsePromise;
     expect(response.status()).toBe(200);
-    expect(await response.json()).toEqual(success);
+    expect(await response.json()).toEqual({ ...success, briefing: expected });
     await expect(region.getByRole("status")).toHaveText("Fictional briefing complete.");
     await expect(region).toHaveAttribute("aria-busy", "false");
     await expect(button).toBeEnabled();
     await page.waitForLoadState("networkidle");
     expect(requests).toHaveLength(1);
     expect(requests[0].method()).toBe("POST");
-    expect(new URL(requests[0].url()).search).toBe("");
+    expect(new URL(requests[0].url()).search).toBe(query);
     expect(requests[0].postDataBuffer()?.length ?? 0).toBe(0);
     const output = region.locator(".dry-spell-result");
-    expect(await output.textContent()).toBe(briefing);
+    expect(await output.textContent()).toBe(expected);
     expect(await output.textContent()).toBe((await response.json()).briefing);
     const dimensions = await output.evaluate(element => {
       const panel = element.closest("section")!;
@@ -68,6 +86,10 @@ test("real Python: one click sends one empty POST and renders the exact fictiona
     expect(dimensions.panelLeft, JSON.stringify(dimensions)).toBeGreaterThanOrEqual(0);
     expect(dimensions.panelRight, JSON.stringify(dimensions)).toBeLessThanOrEqual(dimensions.viewport);
     expect(dimensions.resultScroll, JSON.stringify(dimensions)).toBeLessThanOrEqual(dimensions.resultClient);
+    await page.screenshot({ path: testInfo.outputPath(`${scenario}-390.png`), fullPage: true });
+    await testInfo.attach("scenario-success-time", {
+      body: JSON.stringify({ scenario, utc: new Date().toISOString() }), contentType: "application/json",
+    });
   } finally {
     await testInfo.attach("demo-requests", {
       body: JSON.stringify(requests.map((request, index) => ({
@@ -78,6 +100,8 @@ test("real Python: one click sends one empty POST and renders the exact fictiona
     });
   }
 });
+
+}
 
 test("controlled pending state holds admission UI until completion", async ({ page }) => {
   let release!: () => void;
@@ -96,6 +120,7 @@ test("controlled pending state holds admission UI until completion", async ({ pa
     await expect(region).toHaveAttribute("aria-busy", "true");
     await expect(region.getByRole("status")).toHaveText("Running the fictional briefing…");
     await expect(region.getByRole("button", { name: "Running briefing…", exact: true })).toBeDisabled();
+    await expect(region.getByRole("combobox", { name: "Fictional scenario", exact: true })).toBeDisabled();
   } finally { release(); }
   await expect(region.getByRole("status")).toHaveText("Fictional briefing complete.");
   await expect(button).toBeEnabled();
@@ -159,4 +184,38 @@ test("controlled failure clears stale output and explicit retry succeeds", async
   await expect(region.getByRole("status")).toHaveText("Fictional briefing complete.");
   expect(await region.locator(".dry-spell-result").textContent()).toBe(briefing);
   expect(calls).toBe(3);
+});
+
+
+test("selection clears stale output and sends no request until explicit activation", async ({ page }) => {
+  let calls = 0;
+  await page.route("**/api/demo/dry-spell*", route => {
+    calls++;
+    return route.fulfill({ json: success });
+  });
+  await page.goto("/dashboard", { waitUntil: "networkidle" });
+  const region = page.getByRole("region", { name: "Dry-spell briefing demo", exact: true });
+  const selector = region.getByRole("combobox", { name: "Fictional scenario", exact: true });
+  expect(calls).toBe(0);
+  await region.getByRole("button", { name: "Run fictional briefing", exact: true }).click();
+  await expect(region.locator(".dry-spell-result")).toHaveText(briefing);
+  expect(calls).toBe(1);
+  await selector.selectOption("alternate");
+  await expect(region.locator(".dry-spell-result")).toHaveCount(0);
+  await expect(region.getByRole("status")).toHaveText("");
+  await page.waitForLoadState("networkidle");
+  expect(calls).toBe(1);
+});
+
+test("real route preserves GET 405 and rejects malformed POST requests", async ({ request }) => {
+  expect((await request.get(endpoint)).status()).toBe(405);
+  for (const query of ["?scenario=", "?scenario=unknown", "?scenario=default&scenario=alternate", "?extra=x"]) {
+    expect((await request.post(endpoint + query)).status()).toBe(400);
+  }
+  for (const data of [" ", "\t\r\n", "{}", '{"scenario":"alternate"}']) {
+    expect((await request.post(endpoint, { data })).status()).toBe(400);
+  }
+  const response = await request.post(endpoint + "?scenario=default");
+  expect(response.status()).toBe(200);
+  expect(await response.json()).toEqual(success);
 });

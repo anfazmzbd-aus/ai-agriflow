@@ -12,6 +12,17 @@ The owner authorized Tasks 5.1–5.5 in order, focused commits, branch push, one
 draft PR and readiness after final verification. Stop before merge. See
 [SPRINT-5-PLAN.md](SPRINT-5-PLAN.md) for scope, contracts and benchmark.
 
+## Task 5.4 local verification — 2026-12-08T20:45:41+05:30
+
+Two labeled options, default selected; load/change causes zero requests, changing
+selection clears stale text, pending disables selector/button and explicit retry
+remains. Both real Python paths passed immediately after build at 390 px, then
+all 16 browser and 44 Node tests passed. Full Python: 651 passed / 98.19%; Ruff,
+source/configured MyPy, strict docs and offline builds passed. No failed gates.
+Screenshots visually inspected; no document/panel/result horizontal overflow.
+First real alternate success timestamp is attached in 5.4/first-real/report.json
+and copied to external events.jsonl. Next-generated imports restored only.
+
 ## Task 5.3 local verification — 2026-12-08T20:43:16+05:30
 
 Strict query allowlist and empty streaming-body validation precede execution.

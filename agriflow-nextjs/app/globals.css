@@ -13,3 +13,9 @@
 .dry-spell-error{color:#8b342c}
 .dry-spell-result{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.8;color:#294c36;background:#f3f7f0;border-radius:12px;padding:18px;margin:16px 0 0}
 @media(max-width:760px){.dry-spell-heading{align-items:flex-start;flex-direction:column;gap:16px}.dry-spell-panel{padding:20px}.dry-spell-heading .button{max-width:100%;white-space:normal}}
+
+.dry-spell-controls{display:flex;flex-direction:column;gap:8px;max-width:100%;min-width:0}
+.dry-spell-controls label{font-size:13px;color:#294c36;font-weight:600}
+.dry-spell-controls select{font:inherit;max-width:100%;min-width:0;padding:10px;border:1px solid #b8cdb4;border-radius:8px;background:#fff;color:#294c36}
+.dry-spell-controls select:focus-visible{outline:3px solid #174e32;outline-offset:3px}
+.dry-spell-controls select:disabled{opacity:.6;cursor:wait}
