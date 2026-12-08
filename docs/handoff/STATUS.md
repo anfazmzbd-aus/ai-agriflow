@@ -12,6 +12,18 @@ The owner authorized Tasks 5.1–5.5 in order, focused commits, branch push, one
 draft PR and readiness after final verification. Stop before merge. See
 [SPRINT-5-PLAN.md](SPRINT-5-PLAN.md) for scope, contracts and benchmark.
 
+## Task 5.2 local verification — 2026-12-08T20:40:38+05:30
+
+Application-only scenario selection implemented; default APIs and exact JSON bytes
+retained. Both selected provider payloads and the alternate three-day period are
+observed in the real DAG and full briefing. 46 focused and 651 full tests passed;
+98.19% coverage (80% gate unchanged). Ruff, source/configured/test MyPy, strict
+docs, offline packages and fresh installed-wheel acceptance exited 0. All three
+installed bridge forms passed exact UTF-8/LF bytes (471 default / 473 alternate).
+Rework: initial lint/style corrections; six Windows stderr-newline assertions
+corrected to preserve existing platform diagnostic behavior. No product change.
+Exact commands/exits/logs and wheel report are external under 5.2.
+
 ## Task 5.1 local verification — 2026-12-08T20:36:06+05:30
 
 Release API and annotated remote tag verified. Locked Python 3.13 environment

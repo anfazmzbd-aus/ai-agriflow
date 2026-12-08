@@ -28,6 +28,8 @@ from apps.agriflow.providers import (
     RainfallReading,
     SoilMoistureProvider,
     SoilMoistureReading,
+    alternate_rainfall,
+    alternate_soil_moisture,
     demo_rainfall,
     demo_soil_moisture,
 )
@@ -161,17 +163,26 @@ def _briefing_text(
     return outcome.value
 
 
-async def run_demo() -> str:
-    """Run defaults with managed cleanup, retaining any primary failure unchanged."""
+async def run_demo(*, scenario: str = "default") -> str:
+    """Run one fixed fictional scenario with managed lifecycle and cleanup."""
+    if scenario not in ("default", "alternate"):
+        raise ValueError("unknown fictional demo scenario")
+    alternate = scenario == "alternate"
     runtime, executor = build_workflow(
-        rainfall_provider=demo_rainfall, soil_moisture_provider=demo_soil_moisture
+        rainfall_provider=alternate_rainfall if alternate else demo_rainfall,
+        soil_moisture_provider=alternate_soil_moisture if alternate else demo_soil_moisture,
     )
     primary: BaseException | None = None
     try:
         await runtime.initialize_async()
         await runtime.start_async()
         report = await runtime.run_workflow(
-            executor, BriefingRequest("Fictional dry-zone plot, Sri Lanka")
+            executor,
+            BriefingRequest(
+                "Fictional alternate plot, Sri Lanka"
+                if alternate
+                else "Fictional dry-zone plot, Sri Lanka"
+            ),
         )
         return _briefing_text(report)
     except BaseException as exc:

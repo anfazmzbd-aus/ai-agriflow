@@ -156,6 +156,7 @@ def _installation(source: Path) -> dict[str, object]:
         "agentos.adapters",
         "apps.agriflow.dry_spell",
         "apps.agriflow.providers",
+        "apps.agriflow.browser_demo",
     ):
         module = importlib.import_module(name)
         _require(module.__file__ is not None, "installed module has no file")
@@ -287,8 +288,50 @@ def _commands(cwd: Path) -> dict[str, object]:
         module.returncode == 0 and module.stderr == "" and module.stdout == _EXPECTED + "\n",
         "installed module output differs",
     )
+    bridges: list[dict[str, object]] = []
+    alternate = (
+        "AgriFlow DEMO — fictional Sri Lankan dry-spell briefing\n"
+        "Site: Fictional alternate plot, Sri Lanka\n"
+        "Rainfall (fictional, last 3 days): 12.5 mm\n"
+        "Soil moisture (fictional): 42.0%\n"
+        "Summary: Both inputs are synthetic; this briefing demonstrates workflow composition.\n"
+        "This is a reference demonstration, not a forecast or farming recommendation."
+    )
+    for arguments, expected in (
+        ([], _EXPECTED),
+        (["--scenario", "default"], _EXPECTED),
+        (["--scenario", "alternate"], alternate),
+    ):
+        bridge = subprocess.run(  # noqa: S603 - application-owned fixed arrays, no shell
+            [sys.executable, "-I", "-m", "apps.agriflow.browser_demo", *arguments],
+            cwd=cwd,
+            capture_output=True,
+            env=dict(env, PYTHONIOENCODING="ascii"),
+            timeout=30,
+        )
+        document = {
+            "schema_version": 1,
+            "status": "success",
+            "workflow": "agriflow.dry_spell",
+            "execution": "python",
+            "data_mode": "synthetic",
+            "briefing": expected,
+        }
+        raw = (json.dumps(document, ensure_ascii=False, separators=(",", ":")) + "\n").encode(
+            "utf-8"
+        )
+        _require(
+            bridge.returncode == 0 and bridge.stderr == b"" and bridge.stdout == raw,
+            "installed JSON bridge differs",
+        )
+        bridges.append({"args": arguments, "exit": bridge.returncode, "bytes": len(raw)})
     results = asyncio.run(_cli(cwd, env))
-    return {"module_exit": module.returncode, "output": module.stdout, "cli": results}
+    return {
+        "module_exit": module.returncode,
+        "output": module.stdout,
+        "cli": results,
+        "bridges": bridges,
+    }
 
 
 async def _cli(cwd: Path, env: dict[str, str]) -> list[dict[str, object]]:
