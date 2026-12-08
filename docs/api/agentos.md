@@ -566,3 +566,14 @@ parallel scheduler, automatic retry/timeout, cleanup shielding or security
 sandbox is implied. Full exception chains remain sensitive. The application
 runner's fixed cleanup note preserves a primary failure when ordinary shutdown
 also fails; that is application policy, not a new universal Runtime guarantee.
+
+
+### Fictional scenario selection (Sprint 5)
+
+Application-only `await apps.agriflow.dry_spell.run_demo(scenario="alternate")`
+selects fixed injected providers (12.5 mm over three days; 42.0% moisture).
+Omitting the keyword or selecting `default` preserves existing text and lifecycle.
+Unknown selections raise a fixed ValueError before workflow construction.
+`python -m apps.agriflow.browser_demo --scenario alternate` emits the same schema-1
+six-field JSON format as the unchanged no-argument command. Invalid arguments
+emit only the fixed failure diagnostic on stderr and exit nonzero.

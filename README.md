@@ -6,11 +6,11 @@ product.
 
 ## Version
 
-Current release: [0.2.0 Sprint 3 Alpha GitHub pre-release](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.2.0).
+Current release: [0.3.0 Sprint 4 Alpha GitHub pre-release](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.3.0).
 It is an early-stage release, not production-ready.
 
-Version 0.3.0 Sprint 4 Alpha is in local preparation and is not published.
-See [candidate release notes](CHANGELOG.md#030--sprint-4-alpha-candidate-in-preparation).
+Version 0.3.0 was published on 2026-12-07 (GitHub release ID 472332237).
+See [release notes](CHANGELOG.md#030--sprint-4-alpha).
 The wheel supplies the Python bridge; the sdist includes the frontend source
 and lockfile for building the dashboard using its operator guide.
 
@@ -57,9 +57,9 @@ production-ready. This paragraph records the historical Sprint 2 release checkpo
 
 ## Sprint 3 release and Sprint 4 dashboard
 
-Version 0.2.0 is the published Sprint 3 Alpha GitHub pre-release. Sprint 4
-adds the local dashboard demonstration on main after that release; it is
-not included in the v0.2.0 tag and does not imply a newer release.
+Version 0.3.0 is the published Sprint 4 Alpha GitHub pre-release. Sprint 4
+adds the local dashboard demonstration included in v0.3.0; it is
+not included in the older v0.2.0 tag. Sprint 5 changes are unreleased.
 
 Run the fictional briefing using the [Windows dashboard quick start](agriflow-nextjs/README.md#local-dashboard-quick-start).
 

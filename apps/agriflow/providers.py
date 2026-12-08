@@ -76,3 +76,13 @@ async def demo_rainfall(request: BriefingRequest) -> RainfallReading:
 async def demo_soil_moisture(request: BriefingRequest) -> SoilMoistureReading:
     """Return a fixed illustrative percentage for the requested demo."""
     return SoilMoistureReading(percent=18.0)
+
+
+async def alternate_rainfall(request: BriefingRequest) -> RainfallReading:
+    """Return the alternate fictional rainfall without external lookups."""
+    return RainfallReading(total_mm=12.5, period_days=3)
+
+
+async def alternate_soil_moisture(request: BriefingRequest) -> SoilMoistureReading:
+    """Return the alternate illustrative moisture percentage."""
+    return SoilMoistureReading(percent=42.0)

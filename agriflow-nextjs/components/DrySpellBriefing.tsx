@@ -12,6 +12,7 @@ function isBriefing(value: unknown): value is { briefing: string } {
 
 export default function DrySpellBriefing() {
   const inFlight = useRef(false);
+  const [scenario, setScenario] = useState<"default" | "alternate">("default");
   const [pending, setPending] = useState(false);
   const [briefing, setBriefing] = useState<string | null>(null);
   const [status, setStatus] = useState("");
@@ -25,7 +26,7 @@ export default function DrySpellBriefing() {
     setFailed(false);
     setStatus("Running the fictional briefing…");
     try {
-      const response = await fetch("/api/demo/dry-spell", {
+      const response = await fetch(scenario === "alternate" ? "/api/demo/dry-spell?scenario=alternate" : "/api/demo/dry-spell", {
         method: "POST",
         cache: "no-store",
       });
@@ -61,9 +62,22 @@ export default function DrySpellBriefing() {
           <h2 id="dry-spell-title">Dry-spell briefing demo</h2>
           <p>Run the local AgriFlow workflow with synthetic rainfall and soil-moisture readings.</p>
         </div>
+        <div className="dry-spell-controls">
+          <label htmlFor="fictional-scenario">Fictional scenario</label>
+          <select id="fictional-scenario" value={scenario} disabled={pending}
+            onChange={event => {
+              setScenario(event.target.value === "alternate" ? "alternate" : "default");
+              setBriefing(null);
+              setStatus("");
+              setFailed(false);
+            }}>
+            <option value="default">Default fictional plot</option>
+            <option value="alternate">Alternate fictional plot</option>
+          </select>
         <button type="button" className="button" disabled={pending} onClick={run}>
           {pending ? "Running briefing…" : "Run fictional briefing"}
         </button>
+        </div>
       </div>
       <p className={failed ? "dry-spell-status dry-spell-error" : "dry-spell-status"}
         role="status" aria-live="polite" aria-atomic="true">{status}</p>

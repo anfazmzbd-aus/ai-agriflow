@@ -3,10 +3,20 @@
 Notable changes to AgentOS AgriFlow are recorded here. This changelog also serves as
 the release notes for each tagged version.
 
-## [0.3.0] — Sprint 4 Alpha candidate (in preparation)
+## Unreleased — Sprint 5 pilot
 
-Not published. This local candidate is intended for a GitHub Alpha pre-release;
-versioning, merge, tagging and publication remain separate approval gates.
+- Two fixed fictional scenarios through the same injected-provider workflow.
+- Strict optional HTTP scenario selection and application-owned Python arguments.
+- Accessible selector, exact real-Python browser tests and isolated installed-wheel
+  checks for both scenarios. Default bridge output remains unchanged.
+- Published v0.3.0 checkpoint reconciled separately from PR #24 maintenance.
+
+## [0.3.0] — Sprint 4 Alpha
+
+Published as a [GitHub pre-release](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.3.0)
+on 2026-12-07, release ID 472332237; tag target
+227284b17bd6941eb9740edf890e8f8e7bc5ddbf. Later PR #24 maintenance is not in the tag.
+The candidate verification records below retain their original provenance.
 
 ### Added
 

@@ -1,3 +1,52 @@
+# Sprint 5 pilot checkpoint — 2026-12-08
+
+[v0.3.0 Sprint 4 Alpha](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.3.0)
+is a published GitHub pre-release (release ID 472332237), published 2026-12-07
+at 18:54:44 Asia/Colombo. The annotated tag resolves to
+227284b17bd6941eb9740edf890e8f8e7bc5ddbf (PR #23).
+Sprint 5 starts from later PR #24 maintenance baseline
+89c5fa80f00827513e6be6a57fc0e239ddd63d13; that maintenance is outside the release.
+This is an Alpha demonstration, not production-ready or a PyPI publication.
+
+The owner authorized Tasks 5.1–5.5 in order, focused commits, branch push, one
+draft PR and readiness after final verification. Stop before merge. See
+[SPRINT-5-PLAN.md](SPRINT-5-PLAN.md) for scope, contracts and benchmark.
+
+## Sprint 5 reproducible acceptance
+
+Use unchanged locks and Python 3.13 / Node 24. Keep evidence outside the checkout.
+From repository root: `uv sync --locked --extra dev --python 3.13`,
+`uv run --locked --no-sync pytest -q`, `uv run --locked --no-sync ruff check .`,
+`uv run --locked --no-sync ruff format --check .`, `uv run --locked --no-sync mypy src`
+and `uv run --locked --no-sync mypy`. Build strict MkDocs with an external
+`--site-dir`, and `uv build --offline --out-dir <external-dist>`.
+
+From agriflow-nextjs: `npm.cmd ci`, locked `npx.cmd --no-install playwright install
+--with-deps chromium`, `node --test lib/python-demo-runner.test.mjs`,
+`npm.cmd run build`, `npm.cmd run typecheck`, `npm.cmd run test:e2e`.
+Build generates next-env.d.ts imports; restore only that observed generated diff.
+Playwright owns loopback port 3144, workers=1/retries=0, and external reports.
+Both real scenarios assert exact requests, envelopes and DOM text at 390 px.
+
+For fresh-wheel acceptance, export the unchanged runtime lock with hashes, install
+it and the new wheel in a fresh Python 3.13 environment, run `uv pip check`, then
+invoke `tests/packaging/verify_installed_workflow.py` with `-I -X utf8`,
+`--source-root`, `--artifacts` and external `--report`. It verifies isolated
+installed imports, archive/source bytes, default text/CLI, recovery, and all three
+JSON commands (no arguments, explicit default and alternate). It does not import
+from editable checkout paths. See historical reproduction details below for
+the full argument forms; choose the new candidate's artifact names.
+
+Extract the exact sdist into a fresh external directory using safe extraction;
+prepare its own locked Python environment and npm install, build and run its real
+browser tests. Compare archive hygiene/source bytes and record SHA-256 for both
+artifacts. These local candidate results are distinct from GitHub exact-head CI.
+
+## Historical release-preparation evidence — 2026-12-07
+
+The following dated candidate records retain their original provenance. Their
+unpublished wording does not describe the current published release.
+
 # v0.3.0 Sprint 4 Alpha release preparation — 2026-12-07
 
 Version 0.3.0 is in local candidate preparation, not published.

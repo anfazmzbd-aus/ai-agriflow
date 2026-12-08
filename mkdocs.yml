@@ -1,5 +1,5 @@
 site_name: AgentOS AgriFlow
-site_description: Published v0.2.0 Sprint 3 Alpha pre-release; Sprint 4 dashboard on main.
+site_description: Published v0.3.0 Sprint 4 Alpha pre-release; Sprint 5 two-scenario pilot in development.
 repo_name: agentos-agriflow
 theme:
   name: material
