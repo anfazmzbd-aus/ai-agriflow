@@ -1,3 +1,11 @@
+# Task 6.2 verified
+
+Installed resource hash guard, strict quality rules and integer aggregation.
+14 focused / 665 full Python tests passed (98.26%); Ruff, source/configured
+MyPy, strict docs, offline packages and diff exited 0. LF is pinned for CSV.
+No failed verification gates. Incomplete windows have null totals; corrupt
+resource bytes raise FixtureIntegrityError. Commands/logs are external.
+
 # Task 6.1 verified
 
 Retained NODD source and seven-row fixture hashes match the receipts.
