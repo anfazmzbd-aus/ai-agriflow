@@ -1,3 +1,14 @@
+# Task 6.4 verified
+
+Separate historical action/endpoint, fixed invocation, process-wide shared child
+admission and validated dated rows. 74 Node / 19 browser cases passed; real
+390 px historical click shows 114.1 mm and both synthetic cases remain exact.
+Incomplete and failure/recovery passed. External browser requests blocked in
+the historical real-click test. Mobile screenshot inspected; no horizontal
+overflow. 672 Python / 98.03%, Ruff, both MyPy, docs, offline packages and diff
+passed. No failed Task 6.4 gates. First real result: 2026-12-09T06:24:14.012Z,
+20m 02s after first edit at 11:34:12+05:30. Raw artifacts remain external.
+
 # Task 6.3 verified
 
 Real compiled/invoked LangGraph validation and aggregation nodes, intermediate

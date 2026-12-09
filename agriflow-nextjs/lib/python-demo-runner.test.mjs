@@ -161,3 +161,72 @@ test("runner rejects invalid runtime selection before launch", async () => {
   await assert.rejects(runDemo(undefined, { scenario: "unknown", launch: () => { launches++; return child(); } }), { status: 502 });
   assert.equal(launches, 0);
 });
+
+// Historical boundary shares the existing runner coordinator.
+import { runHistorical, validateHistoricalOutput } from "./python-demo-runner.ts";
+import { createHistoricalPost } from "./historical-request.ts";
+const historical = {"schema_version": 1, "status": "success", "workflow": "agriflow.historical_rainfall", "execution": "langgraph", "data_mode": "historical", "report": {"station": "CEM00043466", "station_name": "COLOMBO", "units": "mm", "start_date": "2020-01-01", "end_date": "2020-01-07", "coverage": 7, "expected_days": 7, "total_tenths_mm": 1141, "total_mm": 114.1, "days": [{"date": "2020-01-01", "tenths_mm": 0, "mm": 0.0}, {"date": "2020-01-02", "tenths_mm": 0, "mm": 0.0}, {"date": "2020-01-03", "tenths_mm": 1123, "mm": 112.3}, {"date": "2020-01-04", "tenths_mm": 0, "mm": 0.0}, {"date": "2020-01-05", "tenths_mm": 18, "mm": 1.8}, {"date": "2020-01-06", "tenths_mm": 0, "mm": 0.0}, {"date": "2020-01-07", "tenths_mm": 0, "mm": 0.0}], "issues": [], "citation": "Menne et al. (2012), GHCN-Daily Version 3. https://doi.org/10.7289/V5D21VHZ", "caveats": ["Historical NOAA record dates; not a forecast.", "GSOD/GTS reports may differ from true daily observations.", "Observation time was not supplied. Soil moisture is unavailable."], "measurement_flag": "", "quality_flag": "", "source_flag": "S", "observation_time": null, "soil_moisture": null, "source_url": "https://noaa-ghcn-pds.s3.amazonaws.com/csv/by_station/CEM00043466.csv", "terms_url": "https://registry.opendata.aws/noaa-ghcn/", "license": "CC0-1.0"}};
+const historicalBytes = value => Buffer.from(JSON.stringify(value ?? historical) + "\n");
+test("historical fixed invocation and bidirectional shared admission", async () => {
+  const c = child();
+  const p = runHistorical("/checkout/agriflow-nextjs", { launch: (python, args) => {
+    assert.deepEqual(args, ["-m", "apps.agriflow.historical_demo", "--workflow", "agriflow.historical_rainfall"]);
+    return c;
+  }});
+  await assert.rejects(runDemo(), { status: 409 });
+  success(c, [historicalBytes()]); assert.deepEqual(await p, historical);
+  const d = child(); const q = runDemo(undefined, { launch: () => d });
+  await assert.rejects(runHistorical(), { status: 409 });
+  success(d, [bytes()]); await q;
+});
+test("historical timeout, close and recovery", async () => {
+  const c = child(); const p = runHistorical(undefined, { launch: () => c, timeoutMs: 1 });
+  await assert.rejects(p, { status: 504 });
+  const d = child(); const q = runHistorical(undefined, { launch: () => d });
+  success(d, [historicalBytes()]); assert.equal((await q).report.total_mm, 114.1);
+});
+test("historical incomplete remains a document with null total", () => {
+  const value = structuredClone(historical);
+  value.status = "incomplete"; value.report.coverage = 6;
+  value.report.days[2].mm = null; value.report.days[2].tenths_mm = null;
+  value.report.total_mm = null; value.report.total_tenths_mm = null;
+  value.report.issues = ["2020-01-03: missing observation"];
+  assert.deepEqual(validateHistoricalOutput(historicalBytes(value)), value);
+});
+for (const [name, change] of [
+  ["schema", v => v.schema_version = 2], ["engine", v => v.execution = "native"],
+  ["mode", v => v.data_mode = "synthetic"], ["workflow", v => v.workflow = "unknown"],
+  ["station", v => v.report.station = "wrong"], ["total", v => v.report.total_mm = 0],
+  ["integer total", v => v.report.total_tenths_mm = 1140],
+  ["coverage", v => v.report.coverage = 6], ["date", v => v.report.days[0].date = "2020-02-01"],
+  ["row", v => v.report.days[2].mm = 112.4], ["rows", v => v.report.days.pop()],
+  ["units", v => v.report.units = "inches"], ["flags", v => v.report.quality_flag = "X"],
+  ["missing row", v => v.report.days[2].mm = null],
+  ["no issues", v => v.status = "incomplete"], ["citation", v => v.report.citation = ""],
+  ["source", v => v.report.source_url = "https://example.com"],
+  ["soil", v => v.report.soil_moisture = 18], ["time", v => v.report.observation_time = "0800"],
+]) test(`historical rejects ${name}`, () => {
+  const value = structuredClone(historical); change(value);
+  assert.throws(() => validateHistoricalOutput(historicalBytes(value)), { status: 502 });
+});
+for (const invalid of [Buffer.from([255, 10]), Buffer.from("[]\n"), Buffer.from("{}"), Buffer.alloc(16385)]) {
+  test(`historical invalid bytes ${invalid.length}`, () =>
+    assert.throws(() => validateHistoricalOutput(invalid), { status: 502 }));
+}
+test("historical request rejection precedes launch", async () => {
+  let calls = 0;
+  const post = createHistoricalPost(async () => { calls++; return historical; }, () => 502);
+  for (const [query, body] of [["?scenario=default", undefined], ["?workflow=agriflow.historical_rainfall", undefined],
+    ["", " "], ["", "{}"], ["?x=1&x=2", undefined]]) {
+    assert.equal((await post(new Request(`http://localhost/api/reports/colombo${query}`, { method: "POST", body }))).status, 400);
+  }
+  assert.equal(calls, 0);
+  const response = await post(new Request("http://localhost/api/reports/colombo", { method: "POST" }));
+  assert.equal(response.status, 200); assert.equal(response.headers.get("cache-control"), "no-store");
+  assert.equal(calls, 1);
+});
+for (const code of [409, 502, 504]) test(`historical safe failure ${code}`, async () => {
+  const post = createHistoricalPost(async () => { throw Error("private"); }, () => code);
+  const response = await post(new Request("http://localhost/api/reports/colombo", { method: "POST" }));
+  assert.equal(response.status, code); assert.ok(!(await response.text()).includes("private"));
+});
