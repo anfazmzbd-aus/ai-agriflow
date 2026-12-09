@@ -1,3 +1,17 @@
+# Task 6.1 verified
+
+Retained NODD source and seven-row fixture hashes match the receipts.
+651 Python tests (98.19%), Ruff lint/format, both source/configured MyPy,
+strict MkDocs, offline wheel/sdist and diff checks exited 0. No failed
+verification attempts. Exact commands/exits: external Sprint 6 events.jsonl.
+
+# Sprint 6 active authorization
+
+Owner authorized 6.1–6.5 in order, focused commits, push and one PR.
+Stop before merge; no release/dependency changes. See [SPRINT-6-PLAN.md](SPRINT-6-PLAN.md).
+
+## Earlier checkpoint
+
 # Sprint 5 pilot checkpoint — 2026-12-08
 
 [v0.3.0 Sprint 4 Alpha](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.3.0)
