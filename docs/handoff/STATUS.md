@@ -1,3 +1,17 @@
+# Sprint 6 local acceptance complete
+
+677 Python tests / 98.14%, 74 Node and 19 browser cases passed; Ruff, all
+MyPy, strict docs, builds, installed wheel and fresh extracted-sdist dashboard
+acceptance passed. Detailed commands/artifact hashes/rework are in
+[SPRINT-6-PLAN.md](SPRINT-6-PLAN.md). Final-head CI remains the PR gate;
+exact SHA/CI/readiness will be recorded in the PR and external final report.
+Stop before owner merge approval. Published v0.3.0 remains unchanged.
+
+Correction to the earlier diagnostic note: both diagnostic wrappers exited 0.
+Only the initial 84.234-second full pytest run was stopped; subsequent full
+gates passed. Four nonzero verification attempts and one external helper
+encoding failure are recorded without claiming an established stall cause.
+
 # Task 6.4 verified
 
 Separate historical action/endpoint, fixed invocation, process-wide shared child

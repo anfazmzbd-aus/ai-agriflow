@@ -101,3 +101,11 @@ authentication, quotas and real validated data require separate work.
 - Implement audit logging, privacy consent, input validation, backend authentication and structured error handling before public launch.
 - Asset artwork is original CSS/SVG. Fonts fall back to system fonts and require no external download.
 - Host on a Node-compatible Next.js platform; this app includes server-side routes and is **not** a static export.
+
+## Colombo historical precipitation
+
+The separate offline historical report shows seven NOAA record dates,
+coverage 7/7 and **114.1 mm** for CEM00043466, COLOMBO, 2020-01-01–07.
+It executes validation and aggregation in real LangGraph nodes. See [operator walkthrough](../docs/tutorials/colombo-history.md) for exact rows, commands, quality rules, NODD CC0 attribution and the
+unresolved older CDO notice discrepancy. Both fictional scenarios remain.
+This is later source work; the published v0.3.0 release remains unchanged.

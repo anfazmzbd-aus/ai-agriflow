@@ -1,3 +1,4 @@
+import type { HistoricalResult } from "../lib/historical-result";
 import { test, expect, type Request } from "@playwright/test";
 const endpoint = "/api/reports/colombo";
 const sample = {"schema_version": 1, "status": "success", "workflow": "agriflow.historical_rainfall", "execution": "langgraph", "data_mode": "historical", "report": {"station": "CEM00043466", "station_name": "COLOMBO", "units": "mm", "start_date": "2020-01-01", "end_date": "2020-01-07", "coverage": 7, "expected_days": 7, "total_tenths_mm": 1141, "total_mm": 114.1, "days": [{"date": "2020-01-01", "tenths_mm": 0, "mm": 0.0}, {"date": "2020-01-02", "tenths_mm": 0, "mm": 0.0}, {"date": "2020-01-03", "tenths_mm": 1123, "mm": 112.3}, {"date": "2020-01-04", "tenths_mm": 0, "mm": 0.0}, {"date": "2020-01-05", "tenths_mm": 18, "mm": 1.8}, {"date": "2020-01-06", "tenths_mm": 0, "mm": 0.0}, {"date": "2020-01-07", "tenths_mm": 0, "mm": 0.0}], "issues": [], "citation": "Menne et al. (2012), GHCN-Daily Version 3. https://doi.org/10.7289/V5D21VHZ", "caveats": ["Historical NOAA record dates; not a forecast.", "GSOD/GTS reports may differ from true daily observations.", "Observation time was not supplied. Soil moisture is unavailable."], "measurement_flag": "", "quality_flag": "", "source_flag": "S", "observation_time": null, "soil_moisture": null, "source_url": "https://noaa-ghcn-pds.s3.amazonaws.com/csv/by_station/CEM00043466.csv", "terms_url": "https://registry.opendata.aws/noaa-ghcn/", "license": "CC0-1.0"}};
@@ -35,7 +36,7 @@ test("real Python historical: one 390 px click shows seven exact dates and 114.1
 });
 
 test("historical incomplete, execution failure and explicit recovery", async ({ page }) => {
-  const incomplete = structuredClone(sample) as any;
+  const incomplete = structuredClone(sample) as HistoricalResult;
   incomplete.status = "incomplete"; incomplete.report.coverage = 6;
   incomplete.report.days[2].mm = null; incomplete.report.days[2].tenths_mm = null;
   incomplete.report.total_mm = null; incomplete.report.total_tenths_mm = null;

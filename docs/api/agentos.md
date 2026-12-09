@@ -483,7 +483,8 @@ automatic retry/timeout, rollback, or workflow telemetry.
 ### Agent and Tool workflow adapters (Task 3.5)
 
 Import `agent_node` and `tool_node` from `agentos.adapters`.
-LangGraphAdapter remains available with unchanged behavior. No new Agent or Tool
+LangGraphAdapter.describe() retains its metadata contract; compile() and run()
+now execute real LangGraph nodes as described below. No new Agent or Tool
 protocol is introduced.
 
 Both factories require a synchronous `input_mapper` receiving
@@ -577,3 +578,22 @@ Unknown selections raise a fixed ValueError before workflow construction.
 `python -m apps.agriflow.browser_demo --scenario alternate` emits the same schema-1
 six-field JSON format as the unchanged no-argument command. Invalid arguments
 emit only the fixed failure diagnostic on stderr and exit nonzero.
+
+
+### Executable LangGraph adapter (Sprint 6)
+
+`LangGraphAdapter(SimpleWorkflow(...)).compile()` returns a real compiled
+LangGraph StateGraph. Each WorkflowStep becomes a node connected in declared
+order between START and END. Typed graph state wraps a WorkflowContext; each
+node awaits the step handler and replaces that context. `await adapter.run()`
+compiles and invokes the graph and returns the final WorkflowContext. Exceptions
+and cancellation propagate. SimpleWorkflow.run() and the native executor are
+not called. This is an adapter-only sequential demonstration, not a change to
+the native runtime and not a claim of durable graph recovery or planning.
+
+The AgriFlow catalog registers stable native IDs `agriflow.dry_spell` and
+`agriflow.dry_spell.alternate`, plus `agriflow.historical_rainfall` for LangGraph.
+The historical bridge explicitly selects the last ID; validation and integer
+aggregation produce intermediate state and the final report. See the
+[historical operator walkthrough](../tutorials/colombo-history.md) for exact
+data, request/response and failure contracts.

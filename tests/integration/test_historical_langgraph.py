@@ -88,3 +88,56 @@ def test_invalid_bridge(args: list[str], capsysbinary: pytest.CaptureFixture[byt
     output = capsysbinary.readouterr()
     assert output.out == b""
     assert output.err == b"AgriFlow historical report unavailable.\n"
+
+
+async def test_selected_incomplete_and_offline(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Execute selected graph offline and preserve incomplete status."""
+    import socket
+
+    from apps.agriflow import historical_workflow
+
+    def forbidden_network(*args: object, **kwargs: object) -> None:
+        raise AssertionError("offline workflow attempted network access")
+
+    monkeypatch.setattr(socket.socket, "connect", forbidden_network)
+    rows = load_observations()
+    monkeypatch.setattr(historical_workflow, "load_observations", lambda: rows[:-1])
+    result = await run_selected(HISTORICAL_WORKFLOW)
+    assert result["status"] == "incomplete"
+    assert result["report"]["total_mm"] is None
+
+
+@pytest.mark.parametrize("failure", [ValueError("private"), KeyboardInterrupt(), SystemExit(7)])
+def test_bridge_execution_failure_and_controls(
+    failure: BaseException,
+    monkeypatch: pytest.MonkeyPatch,
+    capsysbinary: pytest.CaptureFixture[bytes],
+) -> None:
+    """Keep execution errors off stdout and preserve process control exceptions."""
+
+    async def fail(_: str) -> dict[str, object]:
+        raise failure
+
+    monkeypatch.setattr(historical_demo, "run_selected", fail)
+    with pytest.raises(SystemExit if isinstance(failure, ValueError) else type(failure)):
+        historical_demo.main(["--workflow", HISTORICAL_WORKFLOW])
+    output = capsysbinary.readouterr()
+    assert output.out == b""
+    assert (output.err == b"AgriFlow historical report unavailable.\n") == isinstance(
+        failure, ValueError
+    )
+
+
+def test_oversized_bridge_document(
+    monkeypatch: pytest.MonkeyPatch,
+    capsysbinary: pytest.CaptureFixture[bytes],
+) -> None:
+    """Serialize and check the complete document before any stdout write."""
+
+    async def oversized(_: str) -> dict[str, object]:
+        return {"value": "x" * 16_384}
+
+    monkeypatch.setattr(historical_demo, "run_selected", oversized)
+    with pytest.raises(SystemExit):
+        historical_demo.main(["--workflow", HISTORICAL_WORKFLOW])
+    assert capsysbinary.readouterr().out == b""

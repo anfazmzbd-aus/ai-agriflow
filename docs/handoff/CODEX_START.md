@@ -1,3 +1,11 @@
+# Sprint 6 current gate
+
+Tasks 6.1–6.5 authorized in order through one PR; stop before merge.
+See [SPRINT-6-PLAN.md](SPRINT-6-PLAN.md) and [STATUS.md](STATUS.md).
+Published v0.3.0 remains intact; no tag, release or dependency upgrade.
+
+## Earlier checkpoint
+
 # Sprint 5 pilot checkpoint — 2026-12-08
 
 [v0.3.0 Sprint 4 Alpha](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.3.0)
