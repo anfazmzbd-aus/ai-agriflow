@@ -1,0 +1,31 @@
+{
+  "station": "CEM00043466",
+  "name": "COLOMBO",
+  "latitude": 6.9,
+  "longitude": 79.867,
+  "elevation_m": 7.0,
+  "start": "2020-01-01",
+  "end": "2020-01-07",
+  "source_url": "https://noaa-ghcn-pds.s3.amazonaws.com/csv/by_station/CEM00043466.csv",
+  "retrieved_utc": "2026-12-09T03:50:00.101408+00:00",
+  "source_sha256": "c4f87a6b886ffc756e87f675a0e8f6ac6e41b0d09e77f6d930e3cc14cd9213d9",
+  "fixture_sha256": "0c25d7996e4315ac2ebb506b15151a91bdf9c9c0744fa6d13f893850aebe689e",
+  "fixture": "colombo.csv",
+  "extraction": "CSV reader; ID=CEM00043466, ELEMENT=PRCP, inclusive DATE=20200101..20200107; retain all eight original fields, original order; omit header; UTF-8, LF. No values or flags changed.",
+  "units": "integer tenths of a millimetre",
+  "citation": "Menne et al. (2012), Global Historical Climatology Network - Daily, Version 3. Colombo subset, 2020-01-01 through 2020-01-07. Accessed 2026-12-09. https://doi.org/10.7289/V5D21VHZ",
+  "terms_url": "https://registry.opendata.aws/noaa-ghcn/",
+  "license": "CC0-1.0",
+  "legacy_notice": "Older CDO GHCND_documentation.pdf contains non-US commercial/re-export restrictions. No explicit reconciliation was found. Owner selected this separately acquired NOAA-managed NODD CC0 distribution; original .dly/API evidence was preserved and is not the source of packaged observations.",
+  "daily_tenths_mm": [
+    0,
+    0,
+    1123,
+    0,
+    18,
+    0,
+    0
+  ],
+  "total_tenths_mm": 1141,
+  "total_mm": 114.1
+}

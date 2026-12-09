@@ -19,3 +19,11 @@
 .dry-spell-controls select{font:inherit;max-width:100%;min-width:0;padding:10px;border:1px solid #b8cdb4;border-radius:8px;background:#fff;color:#294c36}
 .dry-spell-controls select:focus-visible{outline:3px solid #174e32;outline-offset:3px}
 .dry-spell-controls select:disabled{opacity:.6;cursor:wait}
+
+.historical-result { min-width:0; overflow-wrap:anywhere; }
+.historical-result table { width:100%; max-width:100%; border-collapse:collapse; margin:1rem 0; }
+.historical-result th,.historical-result td { text-align:left; padding:.5rem; border-bottom:1px solid #dce7df; }
+.historical-result caption { text-align:left; font-weight:600; }
+.historical-result ul { padding-left:1.25rem; }
+.historical-total { font-size:1.5rem; font-weight:700; }
+.historical-panel button { white-space:normal; }

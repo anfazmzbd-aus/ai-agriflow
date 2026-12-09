@@ -128,3 +128,11 @@ source provenance, known limits and the current gate.
 
 This historical candidate wording predates the published v0.2.0 release;
 the active release statement above supersedes it.
+
+## Colombo historical precipitation
+
+The separate offline historical report shows seven NOAA record dates,
+coverage 7/7 and **114.1 mm** for CEM00043466, COLOMBO, 2020-01-01–07.
+It executes validation and aggregation in real LangGraph nodes. See [operator walkthrough](docs/tutorials/colombo-history.md) for exact rows, commands, quality rules, NODD CC0 attribution and the
+unresolved older CDO notice discrepancy. Both fictional scenarios remain.
+This is later source work; the published v0.3.0 release remains unchanged.

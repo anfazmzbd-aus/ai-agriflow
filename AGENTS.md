@@ -1,3 +1,10 @@
+# Sprint 6 active authorization
+
+Owner authorized 6.1–6.5 in order, focused commits, push and one PR.
+Stop before merge; no release/dependency changes. See docs/handoff/SPRINT-6-PLAN.md.
+
+## Earlier checkpoint
+
 # AgentOS / AgriFlow — Codex Operating Contract
 
 ## Mission and boundaries

@@ -1,3 +1,60 @@
+# Sprint 6 local acceptance complete
+
+677 Python tests / 98.14%, 74 Node and 19 browser cases passed; Ruff, all
+MyPy, strict docs, builds, installed wheel and fresh extracted-sdist dashboard
+acceptance passed. Detailed commands/artifact hashes/rework are in
+[SPRINT-6-PLAN.md](SPRINT-6-PLAN.md). Final-head CI remains the PR gate;
+exact SHA/CI/readiness will be recorded in the PR and external final report.
+Stop before owner merge approval. Published v0.3.0 remains unchanged.
+
+Correction to the earlier diagnostic note: both diagnostic wrappers exited 0.
+Only the initial 84.234-second full pytest run was stopped; subsequent full
+gates passed. Four nonzero verification attempts and one external helper
+encoding failure are recorded without claiming an established stall cause.
+
+# Task 6.4 verified
+
+Separate historical action/endpoint, fixed invocation, process-wide shared child
+admission and validated dated rows. 74 Node / 19 browser cases passed; real
+390 px historical click shows 114.1 mm and both synthetic cases remain exact.
+Incomplete and failure/recovery passed. External browser requests blocked in
+the historical real-click test. Mobile screenshot inspected; no horizontal
+overflow. 672 Python / 98.03%, Ruff, both MyPy, docs, offline packages and diff
+passed. No failed Task 6.4 gates. First real result: 2026-12-09T06:24:14.012Z,
+20m 02s after first edit at 11:34:12+05:30. Raw artifacts remain external.
+
+# Task 6.3 verified
+
+Real compiled/invoked LangGraph validation and aggregation nodes, intermediate
+state and forbidden-native-runner proof. Stable application catalog selection;
+planner remains future work. Final: 672 tests / 98.03%, Ruff, both MyPy, docs,
+offline packages and diff passed. Initial lint and MyPy attempts failed and
+were corrected before commit. Interrupted full/diagnostic runs are external;
+a serial rerun with separate coverage database exited 0. No cause is inferred
+for the first post-test stall. One external commit-helper encoding error fixed.
+
+# Task 6.2 verified
+
+Installed resource hash guard, strict quality rules and integer aggregation.
+14 focused / 665 full Python tests passed (98.26%); Ruff, source/configured
+MyPy, strict docs, offline packages and diff exited 0. LF is pinned for CSV.
+No failed verification gates. Incomplete windows have null totals; corrupt
+resource bytes raise FixtureIntegrityError. Commands/logs are external.
+
+# Task 6.1 verified
+
+Retained NODD source and seven-row fixture hashes match the receipts.
+651 Python tests (98.19%), Ruff lint/format, both source/configured MyPy,
+strict MkDocs, offline wheel/sdist and diff checks exited 0. No failed
+verification attempts. Exact commands/exits: external Sprint 6 events.jsonl.
+
+# Sprint 6 active authorization
+
+Owner authorized 6.1–6.5 in order, focused commits, push and one PR.
+Stop before merge; no release/dependency changes. See [SPRINT-6-PLAN.md](SPRINT-6-PLAN.md).
+
+## Earlier checkpoint
+
 # Sprint 5 pilot checkpoint — 2026-12-08
 
 [v0.3.0 Sprint 4 Alpha](https://github.com/anfazmzbd-aus/ai-agriflow/releases/tag/v0.3.0)

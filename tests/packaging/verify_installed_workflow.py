@@ -33,6 +33,9 @@ _EXPECTED = (
 _PACKAGED_CANDIDATE = (
     "README.md",
     "docs/api/agentos.md",
+    "docs/tutorials/colombo-history.md",
+    "apps/agriflow/data/colombo.csv",
+    "apps/agriflow/data/colombo-source.json",
     "docs/architecture/overview.md",
     "tests/e2e/test_sprint3_recovery.py",
     "tests/packaging/verify_installed_workflow.py",
@@ -42,6 +45,7 @@ _EXCLUDED_CANDIDATE = (
     "docs/handoff/CODEX_START.md",
     "docs/handoff/SPRINT-3-PLAN.md",
     "docs/handoff/SPRINT-5-PLAN.md",
+    "docs/handoff/SPRINT-6-PLAN.md",
     "docs/handoff/STATUS.md",
     "docs/handoff/TASKS.md",
     "docs/handoff/VERIFICATION.md",
@@ -110,6 +114,13 @@ def _archives(source: Path, artifacts: Path) -> dict[str, object]:
                     archive.read(name) == (source / relative).read_bytes(), "wheel source differs"
                 )
                 modules += 1
+        for resource in (
+            "apps/agriflow/data/colombo.csv",
+            "apps/agriflow/data/colombo-source.json",
+        ):
+            _require(
+                archive.read(resource) == (source / resource).read_bytes(), "wheel resource differs"
+            )
         wheel_members = len(names)
         name, version = _project(source)
         dist_info = f"{_normalize(name).replace('-', '_')}-{version}.dist-info"
@@ -158,6 +169,9 @@ def _installation(source: Path) -> dict[str, object]:
         "apps.agriflow.dry_spell",
         "apps.agriflow.providers",
         "apps.agriflow.browser_demo",
+        "apps.agriflow.historical",
+        "apps.agriflow.historical_workflow",
+        "apps.agriflow.historical_demo",
     ):
         module = importlib.import_module(name)
         _require(module.__file__ is not None, "installed module has no file")
@@ -326,12 +340,64 @@ def _commands(cwd: Path) -> dict[str, object]:
             "installed JSON bridge differs",
         )
         bridges.append({"args": arguments, "exit": bridge.returncode, "bytes": len(raw)})
+    historical = subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "-m",
+            "apps.agriflow.historical_demo",
+            "--workflow",
+            "agriflow.historical_rainfall",
+        ],
+        cwd=cwd,
+        capture_output=True,
+        env=dict(env, PYTHONIOENCODING="ascii"),
+        timeout=30,
+    )
+    _require(historical.returncode == 0 and historical.stderr == b"", "historical bridge failed")
+    _require(
+        historical.stdout.endswith(b"\n") and len(historical.stdout) <= 16_384,
+        "historical document framing differs",
+    )
+    history = json.loads(historical.stdout.decode("utf-8"))
+    _require(
+        history["execution"] == "langgraph"
+        and history["data_mode"] == "historical"
+        and history["status"] == "success",
+        "historical engine/status differs",
+    )
+    observation = history["report"]
+    _require(
+        observation["station"] == "CEM00043466"
+        and observation["station_name"] == "COLOMBO"
+        and observation["coverage"] == 7
+        and observation["total_tenths_mm"] == 1141
+        and observation["total_mm"] == 114.1,
+        "historical answer differs",
+    )
+    _require(
+        observation["days"]
+        == [
+            {"date": f"2020-01-{i:02}", "tenths_mm": v, "mm": v / 10}
+            for i, v in enumerate([0, 0, 1123, 0, 18, 0, 0], 1)
+        ],
+        "historical dated values differ",
+    )
+    from importlib.resources import files
+
+    resource = files("apps.agriflow").joinpath("data/colombo.csv").read_bytes()
+    _require(
+        hashlib.sha256(resource).hexdigest()
+        == "0c25d7996e4315ac2ebb506b15151a91bdf9c9c0744fa6d13f893850aebe689e",
+        "installed fixture hash differs",
+    )
     results = asyncio.run(_cli(cwd, env))
     return {
         "module_exit": module.returncode,
         "output": module.stdout,
         "cli": results,
         "bridges": bridges,
+        "historical": history,
     }
 
 
@@ -388,7 +454,9 @@ def main() -> None:
     report.update(_archives(source, artifacts))
     with zipfile.ZipFile(next(artifacts.glob("*.whl"))) as archive:
         for name in archive.namelist():
-            if name.endswith(".py") and name.startswith(("agentos/", "apps/")):
+            if (name.endswith(".py") or name.startswith("apps/agriflow/data/")) and name.startswith(
+                ("agentos/", "apps/")
+            ):
                 installed = Path(sysconfig.get_path("purelib")) / name
                 _require(
                     installed.read_bytes() == archive.read(name),
