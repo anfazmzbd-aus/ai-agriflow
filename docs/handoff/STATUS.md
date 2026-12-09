@@ -1,3 +1,13 @@
+# Task 6.3 verified
+
+Real compiled/invoked LangGraph validation and aggregation nodes, intermediate
+state and forbidden-native-runner proof. Stable application catalog selection;
+planner remains future work. Final: 672 tests / 98.03%, Ruff, both MyPy, docs,
+offline packages and diff passed. Initial lint and MyPy attempts failed and
+were corrected before commit. Interrupted full/diagnostic runs are external;
+a serial rerun with separate coverage database exited 0. No cause is inferred
+for the first post-test stall. One external commit-helper encoding error fixed.
+
 # Task 6.2 verified
 
 Installed resource hash guard, strict quality rules and integer aggregation.
