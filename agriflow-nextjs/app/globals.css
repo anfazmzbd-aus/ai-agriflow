@@ -27,3 +27,11 @@
 .historical-result ul { padding-left:1.25rem; }
 .historical-total { font-size:1.5rem; font-weight:700; }
 .historical-panel button { white-space:normal; }
+
+.question-panel form { display:grid; gap:.75rem; }
+.question-panel label { font-weight:700; }
+.question-panel textarea { box-sizing:border-box; width:100%; min-height:7rem; resize:vertical; padding:.75rem; font:inherit; border:1px solid #81958a; border-radius:.5rem; }
+.question-panel textarea:focus-visible { outline:3px solid #267d48; outline-offset:2px; }
+.question-panel button { justify-self:start; max-width:100%; white-space:normal; }
+.question-answer { min-width:0; overflow-wrap:anywhere; }
+.question-decision { font-weight:700; }

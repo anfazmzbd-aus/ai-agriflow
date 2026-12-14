@@ -34,6 +34,8 @@ _PACKAGED_CANDIDATE = (
     "README.md",
     "docs/api/agentos.md",
     "docs/tutorials/colombo-history.md",
+    "docs/tutorials/question-selection.md",
+    "tests/fixtures/workflow_questions.json",
     "apps/agriflow/data/colombo.csv",
     "apps/agriflow/data/colombo-source.json",
     "docs/architecture/overview.md",
@@ -46,6 +48,7 @@ _EXCLUDED_CANDIDATE = (
     "docs/handoff/SPRINT-3-PLAN.md",
     "docs/handoff/SPRINT-5-PLAN.md",
     "docs/handoff/SPRINT-6-PLAN.md",
+    "docs/handoff/SPRINT-7-PLAN.md",
     "docs/handoff/STATUS.md",
     "docs/handoff/TASKS.md",
     "docs/handoff/VERIFICATION.md",
@@ -172,6 +175,8 @@ def _installation(source: Path) -> dict[str, object]:
         "apps.agriflow.historical",
         "apps.agriflow.historical_workflow",
         "apps.agriflow.historical_demo",
+        "apps.agriflow.planner",
+        "apps.agriflow.question_demo",
     ):
         module = importlib.import_module(name)
         _require(module.__file__ is not None, "installed module has no file")
@@ -282,7 +287,7 @@ async def _exercise() -> dict[str, object]:
     }
 
 
-def _commands(cwd: Path) -> dict[str, object]:
+def _commands(cwd: Path, cases: list[dict[str, object]]) -> dict[str, object]:
     env = dict(
         os.environ,
         PYTHONUTF8="1",
@@ -391,6 +396,45 @@ def _commands(cwd: Path) -> dict[str, object]:
         == "0c25d7996e4315ac2ebb506b15151a91bdf9c9c0744fa6d13f893850aebe689e",
         "installed fixture hash differs",
     )
+    questions: list[dict[str, object]] = []
+    for case in cases:
+        response = subprocess.run(
+            [sys.executable, "-I", "-m", "apps.agriflow.question_demo"],
+            input=(json.dumps({"question": case["question"]}, ensure_ascii=False) + "\n").encode(),
+            cwd=cwd,
+            capture_output=True,
+            env=dict(env, PYTHONIOENCODING="ascii"),
+            timeout=30,
+        )
+        _require(response.returncode == 0 and response.stderr == b"", "installed question failed")
+        _require(
+            response.stdout.endswith(b"\n") and len(response.stdout) <= 16_384,
+            "installed question framing differs",
+        )
+        answer = json.loads(response.stdout.decode("utf-8"))
+        decision = answer["decision"]
+        _require(
+            answer["schema_version"] == 1
+            and decision["outcome"] == case["outcome"]
+            and decision["workflow_id"] == case["workflow_id"]
+            and bool(decision["reason"]),
+            "installed decision differs from frozen matrix",
+        )
+        if case["workflow_id"] == "agriflow.historical_rainfall":
+            _require(answer["result"] == history, "question changed historical report")
+        elif case["workflow_id"] in ("agriflow.dry_spell", "agriflow.dry_spell.alternate"):
+            expected_briefing = (
+                alternate if case["workflow_id"] == "agriflow.dry_spell.alternate" else _EXPECTED
+            )
+            _require(
+                answer["result"] == {"briefing": expected_briefing},
+                "question changed fictional result",
+            )
+        else:
+            _require(answer["result"] is None, "non-executable decision returned a result")
+        questions.append(
+            {"question": case["question"], "decision": decision, "bytes": len(response.stdout)}
+        )
     results = asyncio.run(_cli(cwd, env))
     return {
         "module_exit": module.returncode,
@@ -398,6 +442,7 @@ def _commands(cwd: Path) -> dict[str, object]:
         "cli": results,
         "bridges": bridges,
         "historical": history,
+        "questions": questions,
     }
 
 
@@ -466,7 +511,14 @@ def main() -> None:
     with tempfile.TemporaryDirectory(
         prefix="agentos-installed-", dir=report_path.parent
     ) as directory:
-        report.update(_commands(Path(directory)))
+        report.update(
+            _commands(
+                Path(directory),
+                json.loads(
+                    (source / "tests/fixtures/workflow_questions.json").read_text(encoding="utf-8")
+                ),
+            )
+        )
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
 

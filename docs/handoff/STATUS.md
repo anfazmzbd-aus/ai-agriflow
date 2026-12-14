@@ -1,3 +1,54 @@
+# Sprint 7 local acceptance complete
+
+721 Python tests / 97.97% coverage, 80 Node / 33 browser passed.
+Ruff, all MyPy, strict docs, builds, fresh installed wheel and fresh extracted
+sdist dashboard acceptance passed. All 12 questions are evaluated; historical
+114.1 mm / seven dates and original fictional contracts remain unchanged.
+See [SPRINT-7-PLAN.md](SPRINT-7-PLAN.md) for commands, artifacts, timing and rework.
+Final-head verify/browser CI and readiness remain the PR gate, recorded in the
+PR/external final report after this commit. Stop for owner merge approval.
+No source-data/dependency/release changes or additional owner decisions.
+
+# Task 7.4 verified
+
+Full frozen matrix exercised through real browser submissions at 390 px;
+historical 114.1 mm / 7 dated rows, both fictional results and all zero-result
+outcomes passed. One submission/one request, no external browser network,
+pending guards, stale clearing, malformed output and recovery checked. Early
+real question demonstration occurred before final operator documentation;
+precise timestamp attached in external 7.4/early-browser/report.json.
+Full Python/lint/typing/docs/package gates passed; commands/exits external.
+
+# Task 7.3 verified
+
+Accessible explicit question submission, bounded streaming JSON request and
+fixed stdin invocation share existing admission, timeout and output guards.
+HistoricalReport presentation is shared without losing dates/citation/caveats.
+Node, typecheck/build, all existing browser regressions and full Python/lint/
+typing/docs/package gates passed; exact commands/exits/counts are external.
+
+# Task 7.2 verified
+
+Offline planner, independent catalog dispatch and bounded stdin bridge passed
+focused/full Python, Ruff, source/configured MyPy, strict docs and packages.
+Matrix asserts exactly one execution or zero. Real catalog results compare
+equal, preserving historical attribution and both fictional contracts.
+Initial lint findings were corrected before task commit; raw commands/counts
+and exits are external.
+
+# Task 7.1 verified
+
+Acceptance matrix frozen before planner code. Baseline Python/lint/format,
+source/configured MyPy, strict docs, offline packages and diff passed.
+Exact commands/exits/timing are external in events.jsonl.
+
+# Sprint 7 active authorization
+
+Owner authorized tasks 7.1–7.5 in order through one PR ready for review;
+stop before merge/release. See [SPRINT-7-PLAN.md](SPRINT-7-PLAN.md).
+
+## Earlier checkpoint
+
 # Sprint 6 local acceptance complete
 
 677 Python tests / 98.14%, 74 Node and 19 browser cases passed; Ruff, all

@@ -1,3 +1,4 @@
+import { isQuestionResult, isValidQuestion, type QuestionResult } from "./question-contract.ts";
 import { isHistoricalResult, type HistoricalResult } from "./historical-result.ts";
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { resolve, join } from "node:path";
@@ -63,7 +64,7 @@ export async function runDemo(
 
 async function runPython<T>(
   frontendRoot: string,
-  options: { launch?: Launch; timeoutMs?: number },
+  options: { launch?: Launch; timeoutMs?: number; input?: Buffer },
   args: string[],
   validate: (bytes: Buffer) => T,
 ): Promise<T> {
@@ -87,7 +88,7 @@ async function runPython<T>(
         child.kill("SIGKILL");
       };
       const timer = setTimeout(() => fail(504), options.timeoutMs ?? 15_000);
-      child.stdin.end();
+      child.stdin.end(options.input);
       child.stdin.on("error", () => fail(502));
       child.stdout.on("data", (chunk: Buffer) => {
         if (failure) return;
@@ -131,4 +132,22 @@ export function runHistorical(
   return runPython(frontendRoot, options,
     ["-m", "apps.agriflow.historical_demo", "--workflow", "agriflow.historical_rainfall"],
     validateHistoricalOutput);
+}
+
+export function validateQuestionOutput(bytes: Buffer): QuestionResult {
+  if (bytes.length > MAX_STDOUT_BYTES || bytes.at(-1) !== 10) throw new DemoFailure(502);
+  try {
+    const value: unknown = JSON.parse(new TextDecoder("utf-8", { fatal:true }).decode(bytes));
+    if (!isQuestionResult(value)) throw new DemoFailure(502);
+    return value;
+  } catch { throw new DemoFailure(502); }
+}
+
+/** Caller text is bounded stdin data, never part of the application-owned argv. */
+export function runQuestion(question: string, frontendRoot = process.cwd(),
+  options: { launch?: Launch; timeoutMs?: number } = {}): Promise<QuestionResult> {
+  if (!isValidQuestion(question)) return Promise.reject(new DemoFailure(502));
+  const input = Buffer.from(JSON.stringify({ question }) + "\n", "utf-8");
+  if (input.length > 2048) return Promise.reject(new DemoFailure(502));
+  return runPython(frontendRoot, { ...options, input }, ["-m", "apps.agriflow.question_demo"], validateQuestionOutput);
 }
