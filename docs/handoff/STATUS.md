@@ -1,3 +1,12 @@
+# Task 7.2 verified
+
+Offline planner, independent catalog dispatch and bounded stdin bridge passed
+focused/full Python, Ruff, source/configured MyPy, strict docs and packages.
+Matrix asserts exactly one execution or zero. Real catalog results compare
+equal, preserving historical attribution and both fictional contracts.
+Initial lint findings were corrected before task commit; raw commands/counts
+and exits are external.
+
 # Task 7.1 verified
 
 Acceptance matrix frozen before planner code. Baseline Python/lint/format,
