@@ -1,3 +1,10 @@
+# Sprint 7 active authorization
+
+Owner authorized tasks 7.1–7.5 in order through one PR ready for review;
+stop before merge/release. See [SPRINT-7-PLAN.md](SPRINT-7-PLAN.md).
+
+## Earlier checkpoint
+
 # Sprint 6 task register
 
 | Task | State | Commit / evidence |

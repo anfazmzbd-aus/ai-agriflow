@@ -1,3 +1,16 @@
+# Task 7.1 verified
+
+Acceptance matrix frozen before planner code. Baseline Python/lint/format,
+source/configured MyPy, strict docs, offline packages and diff passed.
+Exact commands/exits/timing are external in events.jsonl.
+
+# Sprint 7 active authorization
+
+Owner authorized tasks 7.1–7.5 in order through one PR ready for review;
+stop before merge/release. See [SPRINT-7-PLAN.md](SPRINT-7-PLAN.md).
+
+## Earlier checkpoint
+
 # Sprint 6 local acceptance complete
 
 677 Python tests / 98.14%, 74 Node and 19 browser cases passed; Ruff, all

@@ -1,3 +1,10 @@
+# Sprint 7 active authorization
+
+Owner authorized tasks 7.1–7.5 in order through one PR ready for review;
+stop before merge/release. See docs/handoff/SPRINT-7-PLAN.md.
+
+## Earlier checkpoint
+
 # Sprint 6 active authorization
 
 Owner authorized 6.1–6.5 in order, focused commits, push and one PR.
