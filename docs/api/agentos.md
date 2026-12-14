@@ -597,3 +597,14 @@ The historical bridge explicitly selects the last ID; validation and integer
 aggregation produce intermediate state and the final report. See the
 [historical operator walkthrough](../tutorials/colombo-history.md) for exact
 data, request/response and failure contracts.
+
+
+### Application question planner (Sprint 7)
+
+`apps.agriflow.planner.plan(question)` validates bounded text and returns a
+Decision(outcome, workflow_id, reason) without executing. `answer_question`
+selects through the unchanged application catalog only for a supported execute
+decision, once; clarify/unsupported return null result without domain calls.
+The core AgentOS runtime has no application-specific planner dependency.
+See the [question guide](../tutorials/question-selection.md) for the frozen
+phrases, request/bridge limits, result envelope and offline examples.

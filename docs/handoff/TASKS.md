@@ -1,3 +1,15 @@
+# Sprint 7 task register
+
+| Task | State | Evidence |
+| --- | --- | --- |
+| 7.1 | Complete | a9a1a13 |
+| 7.2 | Complete | d4e7348 |
+| 7.3 | Complete | a4852fd |
+| 7.4 | Complete | task(7.4) commit below / external logs |
+| 7.5 | Local acceptance complete; final-head CI before ready | this handoff commit; PR/external final report |
+
+Stop at owner review. Merge, release, tags and publication remain separate.
+
 # Sprint 7 active authorization
 
 Owner authorized tasks 7.1–7.5 in order through one PR ready for review;

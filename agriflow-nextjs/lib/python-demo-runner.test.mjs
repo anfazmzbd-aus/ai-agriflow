@@ -322,3 +322,16 @@ test("question chunked empty-body/read failure and safe execution errors", async
     assert.equal(response.status,code===500?502:code);assert.ok(!(await response.text()).includes("secret"));
   }
 });
+
+
+test("question JSON quoting and incomplete historical envelope remain faithful", () => {
+  const tricky = "Comma, \"quoted\" and \\ path 雨";
+  assert.equal(decodeQuestionRequest(Buffer.from(JSON.stringify({question:tricky}))),tricky);
+  assert.throws(() => decodeQuestionRequest(Buffer.concat([Buffer.from([239,187,191]),Buffer.from('{"question":""}')])));
+  const incomplete=structuredClone(historical);
+  incomplete.status="incomplete"; incomplete.report.coverage=6;
+  incomplete.report.days[2].mm=null; incomplete.report.days[2].tenths_mm=null;
+  incomplete.report.total_mm=null; incomplete.report.total_tenths_mm=null;
+  incomplete.report.issues=["2020-01-03: missing observation"];
+  assert.ok(isQuestionResult({...planned,result:incomplete}));
+});

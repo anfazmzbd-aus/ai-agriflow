@@ -1,3 +1,14 @@
+# Sprint 7 local acceptance complete
+
+721 Python tests / 97.97% coverage, 80 Node / 33 browser passed.
+Ruff, all MyPy, strict docs, builds, fresh installed wheel and fresh extracted
+sdist dashboard acceptance passed. All 12 questions are evaluated; historical
+114.1 mm / seven dates and original fictional contracts remain unchanged.
+See [SPRINT-7-PLAN.md](SPRINT-7-PLAN.md) for commands, artifacts, timing and rework.
+Final-head verify/browser CI and readiness remain the PR gate, recorded in the
+PR/external final report after this commit. Stop for owner merge approval.
+No source-data/dependency/release changes or additional owner decisions.
+
 # Task 7.4 verified
 
 Full frozen matrix exercised through real browser submissions at 390 px;

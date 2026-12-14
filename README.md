@@ -136,3 +136,10 @@ coverage 7/7 and **114.1 mm** for CEM00043466, COLOMBO, 2020-01-01–07.
 It executes validation and aggregation in real LangGraph nodes. See [operator walkthrough](docs/tutorials/colombo-history.md) for exact rows, commands, quality rules, NODD CC0 attribution and the
 unresolved older CDO notice discrepancy. Both fictional scenarios remain.
 This is later source work; the published v0.3.0 release remains unchanged.
+
+## Ask AgriFlow
+
+The offline question control selects existing historical/default/alternate
+workflows and shows its decision and reason. Ambiguous or unsupported questions
+return no domain result. See the [exact owner questions and boundaries](docs/tutorials/question-selection.md).
+Direct controls and original sample data remain available.
