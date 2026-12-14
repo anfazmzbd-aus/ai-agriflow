@@ -1,3 +1,13 @@
+# Task 7.4 verified
+
+Full frozen matrix exercised through real browser submissions at 390 px;
+historical 114.1 mm / 7 dated rows, both fictional results and all zero-result
+outcomes passed. One submission/one request, no external browser network,
+pending guards, stale clearing, malformed output and recovery checked. Early
+real question demonstration occurred before final operator documentation;
+precise timestamp attached in external 7.4/early-browser/report.json.
+Full Python/lint/typing/docs/package gates passed; commands/exits external.
+
 # Task 7.3 verified
 
 Accessible explicit question submission, bounded streaming JSON request and
