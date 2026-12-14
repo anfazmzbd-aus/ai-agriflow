@@ -1,3 +1,11 @@
+# Task 7.3 verified
+
+Accessible explicit question submission, bounded streaming JSON request and
+fixed stdin invocation share existing admission, timeout and output guards.
+HistoricalReport presentation is shared without losing dates/citation/caveats.
+Node, typecheck/build, all existing browser regressions and full Python/lint/
+typing/docs/package gates passed; exact commands/exits/counts are external.
+
 # Task 7.2 verified
 
 Offline planner, independent catalog dispatch and bounded stdin bridge passed
