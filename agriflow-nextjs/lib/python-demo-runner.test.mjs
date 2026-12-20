@@ -230,3 +230,108 @@ for (const code of [409, 502, 504]) test(`historical safe failure ${code}`, asyn
   const response = await post(new Request("http://localhost/api/reports/colombo", { method: "POST" }));
   assert.equal(response.status, code); assert.ok(!(await response.text()).includes("private"));
 });
+
+
+import { runQuestion, validateQuestionOutput } from "./python-demo-runner.ts";
+import { createQuestionPost, decodeQuestionRequest } from "./question-request.ts";
+import { isQuestionResult, isValidQuestion } from "./question-contract.ts";
+const planned = { schema_version:1, decision:{ outcome:"execute", workflow_id:"agriflow.historical_rainfall", reason:"Supported historical window." }, result:historical };
+const qbytes = value => Buffer.from(JSON.stringify(value ?? planned)+"\n");
+const jsonRequest = (body, query="", headers={ "content-type":"application/json" }) =>
+  new Request("http://localhost/api/questions"+query,{ method:"POST", headers, body });
+
+test("question is stdin data with fixed argv and shared admission in both directions", async () => {
+  const question = 'Run the default fictional briefing; "quoted" & --workflow evil 雨';
+  const c = child(); let stdin="";
+  c.stdin.on("data", chunk => { stdin += chunk.toString("utf8"); });
+  const p = runQuestion(question,"/checkout/agriflow-nextjs",{ launch:(python,args,cwd) => {
+    assert.deepEqual(args,["-m","apps.agriflow.question_demo"]); assert.ok(!args.includes(question)); return c;
+  }});
+  await assert.rejects(runDemo(),{ status:409 }); await assert.rejects(runHistorical(),{ status:409 });
+  success(c,[qbytes()]); await p;
+  assert.equal(stdin,JSON.stringify({ question })+"\n");
+  const d = child(); const q = runHistorical(undefined,{ launch:() => d });
+  await assert.rejects(runQuestion("hello"),{ status:409 }); success(d,[historicalBytes()]); await q;
+});
+test("question rejects invalid data before launch, timeout and recovery", async () => {
+  let calls=0;
+  for(const value of ["x".repeat(513),"雨".repeat(171),"\u0000","\ud800",null]) {
+    await assert.rejects(runQuestion(value,undefined,{ launch:() => { calls++; return child(); } }),{ status:502 });
+  }
+  assert.equal(calls,0);
+  const c=child(); const p=runQuestion("hello",undefined,{ launch:() => c,timeoutMs:1 });
+  await assert.rejects(p,{ status:504 });
+  const d=child(); const q=runQuestion("hello",undefined,{ launch:() => d });
+  success(d,[qbytes()]); assert.deepEqual(await q,planned);
+});
+test("question result invariants reject execution on clarification/unknown IDs", () => {
+  for (const outcome of ["clarify","unsupported"]) {
+    const value={ schema_version:1,decision:{ outcome,workflow_id:null,reason:"No domain workflow." },result:null };
+    assert.deepEqual(validateQuestionOutput(qbytes(value)),value);
+    assert.equal(isQuestionResult({...value,result:{ briefing:"wrong" }}),false);
+    assert.equal(isQuestionResult({...value,decision:{...value.decision,workflow_id:"agriflow.dry_spell"}}),false);
+  }
+  for (const workflow_id of ["agriflow.dry_spell","agriflow.dry_spell.alternate"]) {
+    assert.ok(isQuestionResult({ ...planned,decision:{...planned.decision,workflow_id},result:{ briefing:"Fictional result" } }));
+  }
+  for(const change of [v=>v.schema_version=2,v=>v.decision.outcome="unknown",v=>v.decision.workflow_id="evil",
+    v=>v.decision.reason="",v=>v.decision.reason="x".repeat(513),v=>v.result=null,
+    v=>v.result.report.total_mm=1,v=>v.decision.workflow_id="agriflow.dry_spell"]) {
+    const value=structuredClone(planned);change(value);assert.throws(()=>validateQuestionOutput(qbytes(value)),{status:502});
+  }
+  for(const value of [Buffer.from([255,10]),Buffer.from("{}"),Buffer.from("[]\n"),Buffer.alloc(16385)]) {
+    assert.throws(()=>validateQuestionOutput(value),{status:502});
+  }
+});
+test("strict request shape, streaming byte cap, Unicode and zero calls on invalid input", async () => {
+  let calls=0;
+  const post=createQuestionPost(async question=>{ calls++; return {question}; },()=>502);
+  for(const raw of ['{}','[]','{"question":1}','{"question":"x","extra":1}',
+    '{"question":"x","question":"y"}','{"question":"x","ques\\u0074ion":"y"}',
+    '{"question":"\\ud800"}','{"question":"\\u0000"}','\u00a0{"question":"x"}',
+    JSON.stringify({question:"x".repeat(513)}),JSON.stringify({question:"雨".repeat(171)}),"x".repeat(2049),Buffer.from([255])]) {
+    assert.equal((await post(jsonRequest(raw))).status,400);
+  }
+  assert.equal((await post(jsonRequest('{"question":"x"}',"?workflow=x"))).status,400);
+  assert.equal((await post(jsonRequest('{"question":"x"}',"",{}))).status,400);
+  assert.equal((await post(jsonRequest('{"question":"x"}',"",{"content-type":"text/plain"}))).status,400);
+  assert.equal(calls,0);
+  for(const question of [""," \n\t","x".repeat(512),"雨".repeat(170)]) {
+    assert.equal((await post(jsonRequest(JSON.stringify({question})))).status,200);
+  }
+  assert.equal(calls,4);
+  assert.equal(decodeQuestionRequest(Buffer.from('{"ques\\u0074ion":""}')) , "");
+  assert.equal(isValidQuestion("\u0085"),false);
+  let cancelled=false;
+  const stream=new ReadableStream({ start(controller){ controller.enqueue(new Uint8Array(2049)); },cancel(){cancelled=true;} });
+  const request=new Request("http://localhost/api/questions",{method:"POST",headers:{"content-type":"application/json","content-length":"1"},body:stream,duplex:"half"});
+  assert.equal((await post(request)).status,400);assert.equal(cancelled,true);assert.equal(calls,4);
+});
+test("question chunked empty-body/read failure and safe execution errors", async () => {
+  const post=createQuestionPost(async()=>planned,cause=>cause.status);
+  for (const stream of [new ReadableStream({ start(c){c.close();} }),new ReadableStream({ start(c){c.error(Error("private"));} })]) {
+    const request=new Request("http://localhost/api/questions",{method:"POST",headers:{"content-type":"application/json"},body:stream,duplex:"half"});
+    assert.equal((await post(request)).status,400);
+  }
+  const stream=new ReadableStream({start(c){for(const b of Buffer.from('{"question":""}'))c.enqueue(Uint8Array.of(b));c.close();}});
+  const response=await post(new Request("http://localhost/api/questions",{method:"POST",headers:{"content-type":"application/json"},body:stream,duplex:"half"}));
+  assert.equal(response.status,200);assert.equal(response.headers.get("cache-control"),"no-store");
+  for(const code of [409,502,504,500]) {
+    const fail=createQuestionPost(async()=>{throw {status:code,private:"secret"};},cause=>cause.status);
+    const response=await fail(jsonRequest('{"question":""}'));
+    assert.equal(response.status,code===500?502:code);assert.ok(!(await response.text()).includes("secret"));
+  }
+});
+
+
+test("question JSON quoting and incomplete historical envelope remain faithful", () => {
+  const tricky = "Comma, \"quoted\" and \\ path 雨";
+  assert.equal(decodeQuestionRequest(Buffer.from(JSON.stringify({question:tricky}))),tricky);
+  assert.throws(() => decodeQuestionRequest(Buffer.concat([Buffer.from([239,187,191]),Buffer.from('{"question":""}')])));
+  const incomplete=structuredClone(historical);
+  incomplete.status="incomplete"; incomplete.report.coverage=6;
+  incomplete.report.days[2].mm=null; incomplete.report.days[2].tenths_mm=null;
+  incomplete.report.total_mm=null; incomplete.report.total_tenths_mm=null;
+  incomplete.report.issues=["2020-01-03: missing observation"];
+  assert.ok(isQuestionResult({...planned,result:incomplete}));
+});

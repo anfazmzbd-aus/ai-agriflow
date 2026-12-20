@@ -23,5 +23,6 @@ nav:
   - Tutorials:
       - Getting Started: tutorials/getting-started.md
       - Colombo historical report: tutorials/colombo-history.md
+      - Question selection: tutorials/question-selection.md
   - API:
       - AgentOS: api/agentos.md

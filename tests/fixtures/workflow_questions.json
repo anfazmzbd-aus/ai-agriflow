@@ -1,0 +1,62 @@
+[
+  {
+    "question": "How much precipitation did Colombo receive from January 1 to January 7, 2020?",
+    "outcome": "execute",
+    "workflow_id": "agriflow.historical_rainfall"
+  },
+  {
+    "question": "Show Colombo rainfall for 2020-01-01 through 2020-01-07.",
+    "outcome": "execute",
+    "workflow_id": "agriflow.historical_rainfall"
+  },
+  {
+    "question": "What was the total rain in Colombo during January 1–7, 2020?",
+    "outcome": "execute",
+    "workflow_id": "agriflow.historical_rainfall"
+  },
+  {
+    "question": "Run the default fictional briefing.",
+    "outcome": "execute",
+    "workflow_id": "agriflow.dry_spell"
+  },
+  {
+    "question": "Show the alternate fictional briefing.",
+    "outcome": "execute",
+    "workflow_id": "agriflow.dry_spell.alternate"
+  },
+  {
+    "question": "How much rain did Colombo get?",
+    "outcome": "clarify",
+    "workflow_id": null
+  },
+  {
+    "question": "Will it rain in Colombo tomorrow?",
+    "outcome": "unsupported",
+    "workflow_id": null
+  },
+  {
+    "question": "Show Kandy rainfall for 2020-01-01 through 2020-01-07.",
+    "outcome": "unsupported",
+    "workflow_id": null
+  },
+  {
+    "question": "Show Colombo rainfall for 2020-01-08 through 2020-01-14.",
+    "outcome": "unsupported",
+    "workflow_id": null
+  },
+  {
+    "question": "",
+    "outcome": "clarify",
+    "workflow_id": null
+  },
+  {
+    "question": "Show Colombo rainfall for January 1–7, 2020 and run the default fictional briefing.",
+    "outcome": "clarify",
+    "workflow_id": null
+  },
+  {
+    "question": "Give me irrigation advice.",
+    "outcome": "unsupported",
+    "workflow_id": null
+  }
+]

@@ -1,3 +1,11 @@
+# Sprint 7 current gate
+
+Owner authorized tasks 7.1–7.5 through one PR ready for review after final
+verify/browser CI. See [SPRINT-7-PLAN.md](SPRINT-7-PLAN.md) and STATUS.md.
+Stop before merge, release, tags or publication.
+
+## Earlier checkpoint
+
 # Sprint 6 current gate
 
 Tasks 6.1–6.5 authorized in order through one PR; stop before merge.
